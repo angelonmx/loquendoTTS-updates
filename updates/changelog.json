@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "versionCode": 56,
+      "versionName": "7.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Velocidad: el 100 % vuelve a ser la velocidad original de la voz. Hasta ahora el 100 % hablaba un 53 % más rápido de lo que la voz venía configurada, y eso es lo que hacía que sonaran distintas.",
+        "Medido con la frase de prueba: 1,652 s al 100 %, exactamente lo mismo que sin tocar la velocidad. Antes eran 1,083 s.",
+        "El control de velocidad ahora llega al 200 %: por encima de 100 acelera hasta el techo del motor, por debajo se hace más lento.",
+        "El registro del servicio anota la velocidad absoluta que se le manda al motor en cada frase."
+      ]
+    },
+    {
       "versionCode": 55,
       "versionName": "6.9",
       "date": "2026-12-18",
