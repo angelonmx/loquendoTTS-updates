@@ -1,0 +1,98 @@
+{
+  "entries": [
+    {
+      "versionCode": 55,
+      "versionName": "6.9",
+      "date": "2026-12-18",
+      "notes": [
+        "Actualizador en línea: consulta la lista de versiones publicada en el repositorio, muestra los cambios y descarga la versión nueva.",
+        "La descarga se comprueba con su SHA-256 y la firma del APK se compara con la de la aplicación instalada antes de instalar nada.",
+        "Registro de cambios dentro de la app, en Cambios.",
+        "Instalar un APK desde el almacenamiento sigue estando, como respaldo.",
+        "Ximena ya no aparece en la lista de voces: a su módulo le faltan los archivos .sde y el motor no puede cargarla. Volverá sola cuando el módulo esté completo.",
+        "Si una voz se omite, queda anotado en el registro: «voz omitida: Ximena (falta Ximena.sde)»."
+      ]
+    },
+    {
+      "versionCode": 54,
+      "versionName": "6.8",
+      "date": "2026-12-18",
+      "notes": [
+        "El motor vuelve a hablar en TalkBack: la síntesis se entrega dentro de la llamada del servicio, como exige Android.",
+        "El audio se entrega por bloques mientras el motor lo escribe, así una frase larga empieza a sonar antes de terminar.",
+        "Ningún bloque pasa de 8 KB, que es el límite del sistema.",
+        "Si el envío por bloques falla, la frase se entrega completa igual: nunca se queda muda."
+      ]
+    },
+    {
+      "versionCode": 53,
+      "versionName": "6.7",
+      "date": "2026-12-18",
+      "notes": [
+        "Intento de quitar la latencia con la síntesis fuera del hilo del servicio. Se retiró: dejaba el motor mudo."
+      ]
+    },
+    {
+      "versionCode": 52,
+      "versionName": "6.6",
+      "date": "2026-12-18",
+      "notes": [
+        "Historial: las últimas 50 frases, con el texto, la voz, la hora y la duración.",
+        "Cada frase se puede volver a oír y compartir.",
+        "Se guarda lo que de verdad sonó, y solo si se terminó de generar."
+      ]
+    },
+    {
+      "versionCode": 51,
+      "versionName": "6.5",
+      "date": "2026-12-18",
+      "notes": [
+        "Una frase nueva corta la anterior en vez de esperar a que termine.",
+        "El motor se reinicia solo cuando la frase anterior se queda a medias."
+      ]
+    },
+    {
+      "versionCode": 50,
+      "versionName": "6.4",
+      "date": "2026-12-18",
+      "notes": [
+        "Actualizaciones: se elige un APK y se comprueba que sea esta aplicación, más nueva y firmada con la misma clave.",
+        "El motor arranca con la voz guardada, no con Jorge, para que la primera frase no pague dos arranques."
+      ]
+    },
+    {
+      "versionCode": 49,
+      "versionName": "6.3",
+      "date": "2026-12-18",
+      "notes": [
+        "Interfaz nueva con tarjetas y buscador, con todas las pantallas legibles por TalkBack."
+      ]
+    },
+    {
+      "versionCode": 48,
+      "versionName": "6.2",
+      "date": "2026-12-18",
+      "notes": [
+        "Efectos: presets y ajustes de volumen, graves, agudos y ambiente sobre el audio generado.",
+        "Natural no toca el audio: suena igual que sin efectos."
+      ]
+    },
+    {
+      "versionCode": 47,
+      "versionName": "6.1",
+      "date": "2026-12-18",
+      "notes": [
+        "Ajustes de voz: lista de las siete voces, velocidad y tono, y Probar esta voz."
+      ]
+    },
+    {
+      "versionCode": 46,
+      "versionName": "6.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Pantallas rehechas con componentes del sistema, sin bibliotecas externas.",
+        "Arreglos del instalador de voces y de global.ttsconf."
+      ]
+    }
+  ]
+}
