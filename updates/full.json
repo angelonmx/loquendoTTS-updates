@@ -1,0 +1,49 @@
+{
+  "appId": "com.angelonmx.loquendotts",
+  "minSdk": 26,
+  "updatedAt": "2026-12-18T23:49:09Z",
+  "latest": {
+    "versionCode": 55,
+    "versionName": "6.9",
+    "tag": "v6.9",
+    "prerelease": true,
+    "publishedAt": "2026-12-18T23:49:09Z",
+    "notes": [
+      "Actualizador en línea: consulta la lista de versiones publicada en el repositorio, muestra los cambios y descarga la versión nueva.",
+      "La descarga se comprueba con su SHA-256 y la firma del APK se compara con la de la aplicación instalada antes de instalar nada.",
+      "Registro de cambios dentro de la app, en Cambios.",
+      "Instalar un APK desde el almacenamiento sigue estando, como respaldo.",
+      "Ximena ya no aparece en la lista de voces: a su módulo le faltan los archivos .sde y el motor no puede cargarla. Volverá sola cuando el módulo esté completo.",
+      "Si una voz se omite, queda anotado en el registro: «voz omitida: Ximena (falta Ximena.sde)»."
+    ],
+    "apk": {
+      "abi": "arm64-v8a",
+      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v6.9/loquendoTTS-v6.9-arm64.apk",
+      "sha256": "612aea34cb5f0d334e9521b8f922ebbd2eac8f2f779a1bbe219eba907a6bd97e",
+      "size": 8365129
+    }
+  },
+  "releases": [
+    {
+      "versionCode": 55,
+      "versionName": "6.9",
+      "tag": "v6.9",
+      "prerelease": true,
+      "publishedAt": "2026-12-18T23:49:09Z",
+      "notes": [
+        "Actualizador en línea: consulta la lista de versiones publicada en el repositorio, muestra los cambios y descarga la versión nueva.",
+        "La descarga se comprueba con su SHA-256 y la firma del APK se compara con la de la aplicación instalada antes de instalar nada.",
+        "Registro de cambios dentro de la app, en Cambios.",
+        "Instalar un APK desde el almacenamiento sigue estando, como respaldo.",
+        "Ximena ya no aparece en la lista de voces: a su módulo le faltan los archivos .sde y el motor no puede cargarla. Volverá sola cuando el módulo esté completo.",
+        "Si una voz se omite, queda anotado en el registro: «voz omitida: Ximena (falta Ximena.sde)»."
+      ],
+      "apk": {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v6.9/loquendoTTS-v6.9-arm64.apk",
+        "sha256": "612aea34cb5f0d334e9521b8f922ebbd2eac8f2f779a1bbe219eba907a6bd97e",
+        "size": 8365129
+      }
+    }
+  ]
+}
