@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "versionCode": 63,
+      "versionName": "7.7",
+      "date": "2026-12-18",
+      "notes": [
+        "Copia de seguridad: crea un archivo .alokbkp con todos los ajustes y el diccionario, y lo restaura después.",
+        "Restablecer los ajustes vuelve a empezar sin tocar las voces instaladas, y pide confirmación.",
+        "La pantalla dice cuántos ajustes y cuántas entradas de diccionario hay ahora mismo."
+      ]
+    },
+    {
       "versionCode": 62,
       "versionName": "7.6",
       "date": "2026-12-18",
