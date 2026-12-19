@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "versionCode": 61,
+      "versionName": "7.5",
+      "date": "2026-12-18",
+      "notes": [
+        "Quitado el botón «Enviar el último audio»: mandaba el archivo de audio del motor, que podía ser de otra frase, incluso de una que no escribió él.",
+        "Para compartir un audio está el Historial, donde cada frase dice qué texto es, con qué voz, a qué hora y cuánto dura.",
+        "El Historial explica en la pantalla qué guarda y cuánto: las últimas 50 frases y hasta 20 MB."
+      ]
+    },
+    {
       "versionCode": 60,
       "versionName": "7.4",
       "date": "2026-12-18",
