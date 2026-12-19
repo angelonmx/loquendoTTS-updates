@@ -1,25 +1,44 @@
 {
   "appId": "com.angelonmx.loquendotts",
   "minSdk": 26,
-  "updatedAt": "2026-12-19T00:16:17Z",
+  "updatedAt": "2026-12-19T00:18:19Z",
   "latest": {
-    "versionCode": 58,
-    "versionName": "7.2",
-    "tag": "v7.2",
+    "versionCode": 59,
+    "versionName": "7.3",
+    "tag": "v7.3",
     "prerelease": true,
-    "publishedAt": "2026-12-19T00:16:17Z",
+    "publishedAt": "2026-12-19T00:18:19Z",
     "notes": [
-      "Diagnóstico muestra el pedido tal como llega de la aplicación que habla: la voz, la velocidad y el tono que pide. Sirve para saber si un tono raro viene de aquí o de fuera.",
-      "El control de velocidad de Ajustes de voz llega al 200 por ciento, con 100 como la velocidad original de la voz."
+      "Diccionario: una palabra o una frase y cómo se tiene que leer. Se aplica al texto antes de que llegue al motor, también cuando habla el lector de pantalla.",
+      "Se pueden añadir de una en una o varias de golpe («palabra = cómo se lee» por línea), importar de un archivo, compartir el diccionario y borrarlo entero.",
+      "Coincide por palabras completas y sin distinguir mayúsculas ni acentos, y lo más largo gana: «EE. UU.» antes que «EE»."
     ],
     "apk": {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.2/loquendoTTS-v7.2-arm64.apk",
-      "sha256": "25ccead34c999ef4aaa928a6c0c886a667218ce990c1e3f63a4583b7ee844224",
-      "size": 8369225
+      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.3/loquendoTTS-v7.3-arm64.apk",
+      "sha256": "4474063ea5be217e5cc1a9b10f676a91e94ed50bf7743abcaa59a03d08582aff",
+      "size": 8373321
     }
   },
   "releases": [
+    {
+      "versionCode": 59,
+      "versionName": "7.3",
+      "tag": "v7.3",
+      "prerelease": true,
+      "publishedAt": "2026-12-19T00:18:19Z",
+      "notes": [
+        "Diccionario: una palabra o una frase y cómo se tiene que leer. Se aplica al texto antes de que llegue al motor, también cuando habla el lector de pantalla.",
+        "Se pueden añadir de una en una o varias de golpe («palabra = cómo se lee» por línea), importar de un archivo, compartir el diccionario y borrarlo entero.",
+        "Coincide por palabras completas y sin distinguir mayúsculas ni acentos, y lo más largo gana: «EE. UU.» antes que «EE»."
+      ],
+      "apk": {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.3/loquendoTTS-v7.3-arm64.apk",
+        "sha256": "4474063ea5be217e5cc1a9b10f676a91e94ed50bf7743abcaa59a03d08582aff",
+        "size": 8373321
+      }
+    },
     {
       "versionCode": 58,
       "versionName": "7.2",
