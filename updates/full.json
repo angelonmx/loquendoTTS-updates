@@ -1,27 +1,42 @@
 {
   "appId": "com.angelonmx.loquendotts",
   "minSdk": 26,
-  "updatedAt": "2026-12-18T23:56:28Z",
+  "updatedAt": "2026-12-19T00:12:20Z",
   "latest": {
-    "versionCode": 56,
-    "versionName": "7.0",
-    "tag": "v7.0",
+    "versionCode": 57,
+    "versionName": "7.1",
+    "tag": "v7.1",
     "prerelease": true,
-    "publishedAt": "2026-12-18T23:56:28Z",
+    "publishedAt": "2026-12-19T00:12:20Z",
     "notes": [
-      "Velocidad: el 100 % vuelve a ser la velocidad original de la voz. Hasta ahora el 100 % hablaba un 53 % más rápido de lo que la voz venía configurada, y eso es lo que hacía que sonaran distintas.",
-      "Medido con la frase de prueba: 1,652 s al 100 %, exactamente lo mismo que sin tocar la velocidad. Antes eran 1,083 s.",
-      "El control de velocidad ahora llega al 200 %: por encima de 100 acelera hasta el techo del motor, por debajo se hace más lento.",
-      "El registro del servicio anota la velocidad absoluta que se le manda al motor en cada frase."
+      "Casilla «Registro de errores» en Diagnóstico: activa o desactiva el registro del motor, que con el registro activado escribe varios megabytes por sesión.",
+      "La pantalla principal sigue el orden de Reloquence y el buscador encuentra ajustes por su nombre, no solo categorías."
     ],
     "apk": {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.0/loquendoTTS-v7.0-arm64.apk",
-      "sha256": "a67fb8de78a0601368d27882b34854bad0191e05f95974b6499a97416ba0465e",
+      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.1/loquendoTTS-v7.1-arm64.apk",
+      "sha256": "68349a4945ed9f4b64c46ca63ed376a1214578c32069e25f64506390e94697cc",
       "size": 8369225
     }
   },
   "releases": [
+    {
+      "versionCode": 57,
+      "versionName": "7.1",
+      "tag": "v7.1",
+      "prerelease": true,
+      "publishedAt": "2026-12-19T00:12:20Z",
+      "notes": [
+        "Casilla «Registro de errores» en Diagnóstico: activa o desactiva el registro del motor, que con el registro activado escribe varios megabytes por sesión.",
+        "La pantalla principal sigue el orden de Reloquence y el buscador encuentra ajustes por su nombre, no solo categorías."
+      ],
+      "apk": {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.1/loquendoTTS-v7.1-arm64.apk",
+        "sha256": "68349a4945ed9f4b64c46ca63ed376a1214578c32069e25f64506390e94697cc",
+        "size": 8369225
+      }
+    },
     {
       "versionCode": 56,
       "versionName": "7.0",
