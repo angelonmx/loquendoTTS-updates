@@ -1,26 +1,44 @@
 {
   "appId": "com.angelonmx.loquendotts",
   "minSdk": 26,
-  "updatedAt": "2026-12-19T00:25:55Z",
+  "updatedAt": "2026-12-19T00:27:14Z",
   "latest": {
-    "versionCode": 61,
-    "versionName": "7.5",
-    "tag": "v7.5",
+    "versionCode": 62,
+    "versionName": "7.6",
+    "tag": "v7.6",
     "prerelease": true,
-    "publishedAt": "2026-12-19T00:25:55Z",
+    "publishedAt": "2026-12-19T00:27:14Z",
     "notes": [
-      "Quitado el botón «Enviar el último audio»: mandaba el archivo de audio del motor, que podía ser de otra frase, incluso de una que no escribió él.",
-      "Para compartir un audio está el Historial, donde cada frase dice qué texto es, con qué voz, a qué hora y cuánto dura.",
-      "El Historial explica en la pantalla qué guarda y cuánto: las últimas 50 frases y hasta 20 MB."
+      "El audio de trabajo se borra en cuanto queda guardado en el Historial: la caché ya no acumula archivos de frases viejas.",
+      "«Borrar historial» pide confirmación y borra todas las frases y sus audios de una vez.",
+      "El Historial dice en la pantalla qué guarda, cuántas guarda y cómo borrarlo."
     ],
     "apk": {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.5/loquendoTTS-v7.5-arm64.apk",
-      "sha256": "e5f336ab2c80b38d74bb3e3645fd2960cff6d4573b81709976aa91f941c343f3",
+      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.6/loquendoTTS-v7.6-arm64.apk",
+      "sha256": "930813318eb31afd56e57891c34473cc151b2b4f4ea049e45428feab6c2e1343",
       "size": 8373321
     }
   },
   "releases": [
+    {
+      "versionCode": 62,
+      "versionName": "7.6",
+      "tag": "v7.6",
+      "prerelease": true,
+      "publishedAt": "2026-12-19T00:27:14Z",
+      "notes": [
+        "El audio de trabajo se borra en cuanto queda guardado en el Historial: la caché ya no acumula archivos de frases viejas.",
+        "«Borrar historial» pide confirmación y borra todas las frases y sus audios de una vez.",
+        "El Historial dice en la pantalla qué guarda, cuántas guarda y cómo borrarlo."
+      ],
+      "apk": {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.6/loquendoTTS-v7.6-arm64.apk",
+        "sha256": "930813318eb31afd56e57891c34473cc151b2b4f4ea049e45428feab6c2e1343",
+        "size": 8373321
+      }
+    },
     {
       "versionCode": 61,
       "versionName": "7.5",
