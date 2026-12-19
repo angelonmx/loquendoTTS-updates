@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "versionCode": 60,
+      "versionName": "7.4",
+      "date": "2026-12-18",
+      "notes": [
+        "Volumen: nuevo control en Voz, del 0 al 500 por ciento, con 100 como el nivel del propio motor. Es lo que faltaba para que suene más fuerte.",
+        "El volumen se aplica al audio con un limitador suave, así que por encima de 100 sube sin crujir.",
+        "Los títulos de las pantallas son los de Reloquence: Voz, Diccionario, Efectos de audio, Historial, Registro de errores, Actualizaciones, Acerca de."
+      ]
+    },
+    {
       "versionCode": 59,
       "versionName": "7.3",
       "date": "2026-12-18",
