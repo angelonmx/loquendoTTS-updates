@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "versionCode": 59,
+      "versionName": "7.3",
+      "date": "2026-12-18",
+      "notes": [
+        "Diccionario: una palabra o una frase y cómo se tiene que leer. Se aplica al texto antes de que llegue al motor, también cuando habla el lector de pantalla.",
+        "Se pueden añadir de una en una o varias de golpe («palabra = cómo se lee» por línea), importar de un archivo, compartir el diccionario y borrarlo entero.",
+        "Coincide por palabras completas y sin distinguir mayúsculas ni acentos, y lo más largo gana: «EE. UU.» antes que «EE»."
+      ]
+    },
+    {
       "versionCode": 58,
       "versionName": "7.2",
       "date": "2026-12-18",
