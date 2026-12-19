@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "versionCode": 58,
+      "versionName": "7.2",
+      "date": "2026-12-18",
+      "notes": [
+        "Diagnóstico muestra el pedido tal como llega de la aplicación que habla: la voz, la velocidad y el tono que pide. Sirve para saber si un tono raro viene de aquí o de fuera.",
+        "El control de velocidad de Ajustes de voz llega al 200 por ciento, con 100 como la velocidad original de la voz."
+      ]
+    },
+    {
       "versionCode": 57,
       "versionName": "7.1",
       "date": "2026-12-18",
