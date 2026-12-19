@@ -1,25 +1,44 @@
 {
   "appId": "com.angelonmx.loquendotts",
   "minSdk": 26,
-  "updatedAt": "2026-12-19T00:36:34Z",
+  "updatedAt": "2026-12-19T00:37:55Z",
   "latest": {
-    "versionCode": 64,
-    "versionName": "7.8",
-    "tag": "v7.8",
+    "versionCode": 65,
+    "versionName": "7.9",
+    "tag": "v7.9",
     "prerelease": true,
-    "publishedAt": "2026-12-19T00:36:34Z",
+    "publishedAt": "2026-12-19T00:37:55Z",
     "notes": [
-      "Permisos: una pantalla que dice si el acceso a los archivos, la instalación de actualizaciones, la batería y las notificaciones están concedidos.",
-      "Cada permiso abre la pantalla del sistema donde se cambia, y el estado se actualiza al volver."
+      "El diccionario acepta diccionarios de otros programas: el formato .cfd de Eloquence (UTF-16 o UTF-8, ocho campos por línea) y los archivos de texto con tabulador, igual, dos puntos o flecha.",
+      "También lee nuestras extensiones .alok y .alokdik, y aguanta comentarios y secciones de otros formatos.",
+      "Los espacios raros de Eloquence (el de «a. m.») se normalizan, así que esas entradas sí cambian la palabra."
     ],
     "apk": {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.8/loquendoTTS-v7.8-arm64.apk",
-      "sha256": "99bb5f7358dcbe92d6be64e50fe2c2b4c4b028a9cfa0bfef2b80481afe097360",
-      "size": 8377417
+      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.9/loquendoTTS-v7.9-arm64.apk",
+      "sha256": "c09c21b586084ce1776c3226e7605de69c15a495b7851d3a3ee9ba77422b1eea",
+      "size": 8381513
     }
   },
   "releases": [
+    {
+      "versionCode": 65,
+      "versionName": "7.9",
+      "tag": "v7.9",
+      "prerelease": true,
+      "publishedAt": "2026-12-19T00:37:55Z",
+      "notes": [
+        "El diccionario acepta diccionarios de otros programas: el formato .cfd de Eloquence (UTF-16 o UTF-8, ocho campos por línea) y los archivos de texto con tabulador, igual, dos puntos o flecha.",
+        "También lee nuestras extensiones .alok y .alokdik, y aguanta comentarios y secciones de otros formatos.",
+        "Los espacios raros de Eloquence (el de «a. m.») se normalizan, así que esas entradas sí cambian la palabra."
+      ],
+      "apk": {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.9/loquendoTTS-v7.9-arm64.apk",
+        "sha256": "c09c21b586084ce1776c3226e7605de69c15a495b7851d3a3ee9ba77422b1eea",
+        "size": 8381513
+      }
+    },
     {
       "versionCode": 64,
       "versionName": "7.8",
