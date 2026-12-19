@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "versionCode": 62,
+      "versionName": "7.6",
+      "date": "2026-12-18",
+      "notes": [
+        "El audio de trabajo se borra en cuanto queda guardado en el Historial: la caché ya no acumula archivos de frases viejas.",
+        "«Borrar historial» pide confirmación y borra todas las frases y sus audios de una vez.",
+        "El Historial dice en la pantalla qué guarda, cuántas guarda y cómo borrarlo."
+      ]
+    },
+    {
       "versionCode": 61,
       "versionName": "7.5",
       "date": "2026-12-18",
