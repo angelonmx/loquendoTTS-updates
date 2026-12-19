@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "versionCode": 57,
+      "versionName": "7.1",
+      "date": "2026-12-18",
+      "notes": [
+        "Casilla «Registro de errores» en Diagnóstico: activa o desactiva el registro del motor, que con el registro activado escribe varios megabytes por sesión.",
+        "La pantalla principal sigue el orden de Reloquence y el buscador encuentra ajustes por su nombre, no solo categorías."
+      ]
+    },
+    {
       "versionCode": 56,
       "versionName": "7.0",
       "date": "2026-12-18",
