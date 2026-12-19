@@ -1,25 +1,42 @@
 {
   "appId": "com.angelonmx.loquendotts",
   "minSdk": 26,
-  "updatedAt": "2026-12-19T00:12:20Z",
+  "updatedAt": "2026-12-19T00:16:17Z",
   "latest": {
-    "versionCode": 57,
-    "versionName": "7.1",
-    "tag": "v7.1",
+    "versionCode": 58,
+    "versionName": "7.2",
+    "tag": "v7.2",
     "prerelease": true,
-    "publishedAt": "2026-12-19T00:12:20Z",
+    "publishedAt": "2026-12-19T00:16:17Z",
     "notes": [
-      "Casilla «Registro de errores» en Diagnóstico: activa o desactiva el registro del motor, que con el registro activado escribe varios megabytes por sesión.",
-      "La pantalla principal sigue el orden de Reloquence y el buscador encuentra ajustes por su nombre, no solo categorías."
+      "Diagnóstico muestra el pedido tal como llega de la aplicación que habla: la voz, la velocidad y el tono que pide. Sirve para saber si un tono raro viene de aquí o de fuera.",
+      "El control de velocidad de Ajustes de voz llega al 200 por ciento, con 100 como la velocidad original de la voz."
     ],
     "apk": {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.1/loquendoTTS-v7.1-arm64.apk",
-      "sha256": "68349a4945ed9f4b64c46ca63ed376a1214578c32069e25f64506390e94697cc",
+      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.2/loquendoTTS-v7.2-arm64.apk",
+      "sha256": "25ccead34c999ef4aaa928a6c0c886a667218ce990c1e3f63a4583b7ee844224",
       "size": 8369225
     }
   },
   "releases": [
+    {
+      "versionCode": 58,
+      "versionName": "7.2",
+      "tag": "v7.2",
+      "prerelease": true,
+      "publishedAt": "2026-12-19T00:16:17Z",
+      "notes": [
+        "Diagnóstico muestra el pedido tal como llega de la aplicación que habla: la voz, la velocidad y el tono que pide. Sirve para saber si un tono raro viene de aquí o de fuera.",
+        "El control de velocidad de Ajustes de voz llega al 200 por ciento, con 100 como la velocidad original de la voz."
+      ],
+      "apk": {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.2/loquendoTTS-v7.2-arm64.apk",
+        "sha256": "25ccead34c999ef4aaa928a6c0c886a667218ce990c1e3f63a4583b7ee844224",
+        "size": 8369225
+      }
+    },
     {
       "versionCode": 57,
       "versionName": "7.1",
