@@ -1,785 +1,795 @@
 {
- "entries": [
-  {
-   "versionCode": 122,
-   "versionName": "9.51",
-   "date": "2026-12-24",
-   "notes": [
-    "Bancos de voz: la app reescribía el archivo de configuración del teléfono (global.ttsconf) y le quitaba la declaración del banco gilded, así que el motor dejaba de usar las grabaciones de Jorge, Carlos y Leonor y sintetizaba esas frases. Medido: «por favor!» pasaba de 85.218 bytes, que es la grabación, a 84.720, que es síntesis. Ahora el archivo se deja tal cual y esas frases vuelven a sonar como en el motor original, con sus respiraciones y sus sonidos grabados."
-   ]
-  },
-  {
-   "versionCode": 121,
-   "versionName": "9.50",
-   "date": "2026-12-24",
-   "notes": [
-    "Efectos de audio: se apagaban todos solos, sin avisar, en dos casos. Uno, si alguna vez se tocó la fila «Excitador», que guardaba un número donde el motor esperaba un interruptor y hacía fallar la comprobación entera. Dos, si quedó puesta la opción vieja «Voz cruda», que ya no tenía interruptor en pantalla desde la 9.38 y seguía desactivando volumen, limitador y todos los efectos. Ahora los efectos se aplican a la voz del lector.",
-    "Tono de Jorge, Carlos y Leonor: son las únicas tres voces con banco de frases grabadas. Cuando el texto coincidía con una de esas 448 frases, el motor dejaba de sintetizar y reproducía la grabación, que suena unos 30 Hz más aguda y 1,5 dB más fuerte: el cambio de tono a media locución. Ahora esas tres leen siempre con el banco sintetizado, igual que Esperanza, Diego y Francisca.",
-    "Con efectos encendidos ya no se arranca el motor por cada trozo: se usa el que ya estaba en marcha, así que poner el eco o el ecualizador no cuesta medio segundo por frase."
-   ]
-  },
-  {
-   "versionCode": 120,
-   "versionName": "9.49",
-   "date": "2026-12-19",
-   "notes": [
-    "Fuera la sección «Al hablar» y la fila «Juntar frases antes de hablar», con toda su lógica: cada trozo se vuelve a hablar en cuanto llega, como antes.",
-    "Se quedan lo aprobado de las builds anteriores: el diccionario que ya no se cierra, el permiso de notificaciones declarado y pedido, el techo de tono por voz, la previsualización a la velocidad correcta, la previsualización con la misma etapa de volumen y la frecuencia real en el archivo del Historial."
-   ]
-  },
-  {
-   "versionCode": 119,
-   "versionName": "9.48",
-   "date": "2026-12-19",
-   "notes": [
-    "Historial: el archivo guardado declaraba 48 kHz aunque las muestras son de 44 kHz, así que al reproducirlo sonaba un 9 % más rápido y un 9 % más agudo. Ahora declara la frecuencia real con la que se entregó.",
-    "Medido con un archivo suyo del Historial: declaraba 48000 Hz; sus 185.814 bytes son 1,935 s a 48 kHz y 2,111 s a 44 kHz. La diferencia es el 9 %."
-   ]
-  },
-  {
-   "versionCode": 118,
-   "versionName": "9.47",
-   "date": "2026-12-19",
-   "notes": [
-    "Voz, «Juntar frases antes de hablar»: encendido, espera hasta 150 ms a que llegue el trozo siguiente del lector y los sintetiza juntos. Apagado, habla cada trozo en cuanto llega.",
-    "El motivo, medido con la misma frase y la misma voz: dicha de una vez dura 1,653 s, con cresta 17,6 dB y variación de energía 3,8 dB; dicha en tres trozos dura 2,502 s, con cresta 19,6 dB y variación 5,6 dB. Cada trozo recibía entonación de final de frase, y eso es lo que se oye como una voz enérgica.",
-    "La espera no se acumula: el reloj empieza en el primer trozo pendiente, así que como mucho retrasa 150 ms la primera palabra. Si llegan tres trozos, habla sin esperar más."
-   ]
-  },
-  {
-   "versionCode": 117,
-   "versionName": "9.46",
-   "date": "2026-12-19",
-   "notes": [
-    "Registro: cada frase deja una línea con el nivel de lo que la aplicación entrega de verdad (media, pico, cresta y número de muestras). Sirve para compararlo con el WAV del motor y saber si la aplicación toca el audio o no.",
-    "Medido en el banco con el invitado de su build: a volumen 100 la aplicación entrega las muestras del motor sin tocar (la etapa de volumen devuelve el mismo bloque y el remuestreador de 44 a 48 kHz no cambia ni la media ni la cresta: −18,82 a −18,83 dBFS, pico 0,872, cresta 17,6 dB igual)."
-   ]
-  },
-  {
-   "versionCode": 116,
-   "versionName": "9.45",
-   "date": "2026-12-19",
-   "notes": [
-    "La previsualización aplica la misma etapa de volumen que la voz del lector. Antes escribía el audio del motor tal cual y el lector sí pasaba por la fila de Volumen, así que con el volumen por encima del 100 % el lector sonaba más fuerte y más comprimido que cualquier otra cosa. Ahora lo que se oye en la previsualización es lo que se va a oír por el lector."
-   ]
-  },
-  {
-   "versionCode": 115,
-   "versionName": "9.44",
-   "date": "2026-12-19",
-   "notes": [
-    "Tono: la casilla «Ignorar parámetros del sistema» se enciende una vez al actualizar. El cambio de la 9.39 solo valía para instalaciones que nunca hubieran tocado la casilla; si quedó guardada apagada, el valor guardado ganaba y las filas de velocidad, tono y volumen seguían sin llegar al motor. Ahora se pone encendida una vez y a partir de ahí manda lo que se elija en la pantalla.",
-    "Registro: una línea por frase con el tono que entra, de dónde viene y el valor absoluto que recibe el motor, para poder leerlo en Registro de errores sin adivinar.",
-    "Previsualización: hablaba 1,47 veces más rápido que la voz viva, porque el invitado por frase convierte el 100 % en el techo del motor (200) en vez de la velocidad normal (128). Medido: 1,121 s contra 1,653 s de la misma frase. Ahora la previsualización suena como lo que se oye por el lector de pantalla."
-   ]
-  },
-  {
-   "versionCode": 114,
-   "versionName": "9.43",
-   "date": "2026-12-19",
-   "notes": [
-    "Tono: el techo era 240 para todas las voces, y Esperanza y Francisca, que parten de 190, se plantaban en el 126 %: del 130 al 150 la fila no hacía nada. Ahora el techo es el 150 % de cada voz. Medido: Esperanza 229,8 Hz al 100 %, 297,3 al 130 % y 342,4 al 150 % (antes 130 y 150 daban lo mismo, 287,6); Jorge 102,6 / 126,8 / 153,9, igual que antes porque su 150 % nunca llegó al techo."
-   ]
-  },
-  {
-   "versionCode": 113,
-   "versionName": "9.42",
-   "date": "2026-12-19",
-   "notes": [
-    "Arreglado el cierre de la aplicación al abrir Diccionario. La 9.40 añadía el buscador dos veces, a la fila de arriba y a la pantalla: Android no admite que una vista tenga dos padres y la pantalla se caía al abrirse. Ahora tiene un solo padre, su propia fila.",
-    "Permiso de notificaciones: la aplicación no lo declaraba, así que Android ni siquiera ofrecía el interruptor y no había forma de concederlo. Ahora lo declara, lo pide una vez al abrir y se puede volver a pedir desde Permisos. Si dice que no, todo lo demás funciona igual: solo deja de poder avisar de una actualización descargada."
-   ]
-  },
-  {
-   "versionCode": 112,
-   "versionName": "9.41",
-   "date": "2026-12-19",
-   "notes": [
-    "Pronunciación: dos interruptores nuevos, los dos apagados, copiados de reloquenceTTS. «Decir los emojis por su nombre» y «Leer los símbolos Unicode» (flechas, formas, matemáticas, monedas). Antes el motor se los tragaba en silencio.",
-    "Los nombres salen de las tablas de CLDR que viajan con la aplicación, mil novecientas setenta entradas en español y el inglés como respaldo, más los nombres oficiales de Unicode para lo que no está en CLDR. Las banderas se dicen con su país; el tono de piel, el pegamento y la variación se resuelven como en su aplicación.",
-    "Siempre encendido, sin interruptor: el texto raro de otras aplicaciones se normaliza antes de leerlo. «𝐻𝑜𝑙𝑎» pasa a «Hola», «①②③» a «123» y los acentos descompuestos se recomponen."
-   ]
-  },
-  {
-   "versionCode": 111,
-   "versionName": "9.40",
-   "date": "2026-12-19",
-   "notes": [
-    "Diccionario: las acciones ya se ven. Biblioteca de diccionarios, exportar, importar, añadir una palabra y vaciar estaban en una barra al pie que había que arrastrar de lado para llegar a las de la derecha, así que en el teléfono solo se veía la lista. Ahora son cinco filas a lo ancho, una debajo de otra, encima de la lista.",
-    "Diccionario: el buscador tiene su propia fila. Antes compartía fila con Atrás, el título y Más opciones y quedaba en nada.",
-    "El resto de la lógica del diccionario ya estaba y sigue: bibliotecas con nombre e idioma, importar y exportar en los dos formatos, buscar, selección múltiple, orden de diccionario, añadir varias y quitar repetidas.",
-    "Mezcla de voces: con grupos de 16 palabras, cualquier frase corta era un solo trozo y la voz compañera no hablaba nunca. Ahora, si el texto no da para dos grupos, se parte en dos y las dos voces dicen algo."
-   ]
-  },
-  {
-   "versionCode": 110,
-   "versionName": "9.39",
-   "date": "2026-12-19",
-   "notes": [
-    "El botón «Más opciones» al lado de la fila de perfil, en Efectos y en Voz: guardar lo actual, compartir un perfil, exportar los perfiles a un archivo e importarlos desde un archivo. Antes eran cuatro filas sueltas en Efectos y dos en Voz.",
-    "Un perfil de efectos ahora guarda todo lo que se puede tocar: la ecualización y sus diez bandas, el corte de graves, la presencia, el excitador, la calidez, el anti-siseo, la puerta, el normalizador, el refuerzo, el bitcrusher, el coro, el flanger, el phaser, el vibrato, el ringmod, y el eco y la reverberación con sus valores. Antes solo guardaba el preset y las cuatro filas viejas.",
-    "La velocidad, el tono y el volumen de la pantalla Voz ahora mandan por defecto. Antes mandaba lo que pide el lector de pantalla y por eso mover las filas no cambiaba nada: el motor sí hace caso (medido: 2,58 s al 50 %, 1,65 s al 100 % y 1,08 s al 200 %; 86, 103 y 141 Hz de tono), pero no se le estaban enviando. La casilla «Ignorar parámetros del sistema» sigue ahí para volver al comportamiento de Android."
-   ]
-  },
-  {
-   "versionCode": 109,
-   "versionName": "9.38",
-   "date": "2026-12-19",
-   "notes": [
-    "El eco, la reverberación y el temblor ya hacen caso a sus filas. Antes la duración y el nivel del eco, el tamaño de la reverberación y la velocidad del temblor escribían un ajuste que nadie leía: moverlos no cambiaba nada. Medido: en la 9.37, eco al 90 % y eco al 25 % daban el mismo archivo byte a byte; en la 9.38 no.",
-    "El eco se aplica una sola vez. Estaba en dos sitios y con el eco encendido se sumaban los dos.",
-    "Fuera «Voz cruda» y el rótulo «Diagnóstico» que estaba dentro de Voz. La pantalla de Diagnóstico sigue igual, con su tarjeta, su registro y su interruptor."
-   ]
-  },
-  {
-   "versionCode": 108,
-   "versionName": "9.37",
-   "date": "2026-12-19",
-   "notes": [
-    "Cambiar la voz vale desde la frase siguiente, sin reiniciar la aplicación: manda la voz elegida en Voz, no la que pida el lector de pantalla.",
-    "Los efectos de audio, cuando están encendidos, se aplican a la voz viva y no solo al reproducir el Historial. Siguen apagados por defecto.",
-    "Fuera los textos explicativos: los de debajo de velocidad, tono, volumen, «Ignorar parámetros del sistema» y «Voz cruda», y los bloques «Lo que este motor no tiene» y «Lo que este motor no permite».",
-    "Fuera los párrafos de entrada de Pronunciación, Efectos, Historial, Copia de seguridad, Permisos, Registro de errores y Actualizaciones.",
-    "Queda el control, su nombre y su estado.",
-    "Fuera la etiqueta «Estado» que el lector anunciaba al final de varias pantallas: era un rótulo sin estado debajo. La línea de estado sigue, pero solo aparece cuando hay algo que decir."
-   ]
-  },
-  {
-   "versionCode": 107,
-   "versionName": "9.36",
-   "date": "2026-12-19",
-   "notes": [
-    "Acerca de, más corta: solo dos formas de contacto, WhatsApp y Telegram, como «Contactarme por WhatsApp» y «Contactarme por Telegram». El lector de pantalla ya no lee la dirección del enlace.",
-    "Quitados Instagram y el grupo de soporte.",
-    "Quitado el bloque del motor: la línea del motor, la de las voces con la nota de Ximena y el aviso de Nuance."
-   ]
-  },
-  {
-   "versionCode": 106,
-   "versionName": "9.35",
-   "date": "2026-12-18",
-   "notes": [
-    "Borrada la pantalla «Probar la voz»: ya no se abría desde ningún sitio, porque la prueba vive arriba en Voz. Una pantalla que no se puede alcanzar es peor que una que no existe, porque el siguiente que lea el código creerá que funciona."
-   ]
-  },
-  {
-   "versionCode": 105,
-   "versionName": "9.34",
-   "date": "2026-12-18",
-   "notes": [
-    "Todas las casillas de las pantallas son ahora filas que dicen cómo están y abren un diálogo con «Activado» y «Desactivado», como en su aplicación. Ya no hay interruptores sueltos: con el lector de pantalla, una fila que se recorre y se abre es más fácil que un control pequeño al lado.",
-    "Las explicaciones que repetían si algo estaba activado o desactivado ya no van en una línea aparte: van dentro de la propia fila, que dice el estado al recorrerla.",
-    "Quitado «Copiar árbol de esta pantalla» de todas las pantallas.",
-    "Quitado «Motor de voz del sistema» de la pantalla principal."
-   ]
-  },
-  {
-   "versionCode": 104,
-   "versionName": "9.33",
-   "date": "2026-12-18",
-   "notes": [
-    "El registro del motor apunta ahora con qué atributos de audio se reproduce lo que la aplicación entrega: uso, tipo de contenido, banderas y sesión. La pista no la crea la aplicación, la crea Android, y los atributos vienen de quien pide la voz o del valor por defecto del sistema.",
-    "Sirve para saber si el teléfono está aplicando procesado de voz a esa pista: si el lector de pantalla pide uso accesibilidad y contenido voz, muchos teléfonos, sobre todo Samsung, comprimen y realzan esa pista, y eso cambia lo que se oye aunque las muestras sean las mismas.",
-    "Nada más cambia en el audio."
-   ]
-  },
-  {
-   "versionCode": 103,
-   "versionName": "9.32",
-   "date": "2026-12-18",
-   "notes": [
-    "Fuera el remuestreo del camino normal. El motor entrega 44 kHz y ahora se declara esa misma frecuencia y se entrega su audio tal cual, sin convertir nada: la conversión la hace el sistema, igual que con cualquier aplicación que reproduzca 44 kHz.",
-    "No había motivo para convertir a 48 kHz; se hacía porque la pista se abría así. Cada muestra del motor pasaba por un filtro nuestro que no hacía ninguna falta.",
-    "Queda como respaldo: si un teléfono rechazara los 44 kHz, se abre a 48 kHz y se remuestrea, y el registro lo dice. En ese caso se avisa.",
-    "Con esto, la voz cruda y la normal son el mismo camino; la diferencia entre las dos es solo el volumen y el recorte de la cola."
-   ]
-  },
-  {
-   "versionCode": 102,
-   "versionName": "9.31",
-   "date": "2026-12-18",
-   "notes": [
-    "Nueva casilla en Voz, en una sección de Diagnóstico: «Voz cruda». Entrega exactamente lo que produce el motor, a 44 kHz, sin remuestreo, sin el control de volumen, sin efectos y sin recortar el silencio de la cola. Apagada por defecto.",
-    "Sirve para comparar: si con la casilla puesta suena bien y sin ella no, el problema está en lo que hacemos nosotros entre el motor y el altavoz; si suena igual de raro, está en el motor o en el paquete de voces.",
-    "Es una herramienta de diagnóstico, no un ajuste normal: con ella puesta no actúan el volumen ni los efectos.",
-    "Arreglado además un defecto del limitador que metí en la 9.25: adelantaba la señal cinco milisegundos y dejaba ese hueco de silencio al principio de cada trozo. Ahora no retrasa nada, y al 100 % el audio sale idéntico muestra por muestra."
-   ]
-  },
-  {
-   "versionCode": 101,
-   "versionName": "9.30",
-   "date": "2026-12-18",
-   "notes": [
-    "La coma de la 9.29 solo se pone cuando el trozo tiene más de una palabra. Medido en el banco con Jorge: «4» con coma termina en 226 Hz subiendo, y con punto termina en 86 Hz bajando; una coma detrás de una sola palabra la deja caliente y hacia arriba, que es justo lo que se oía raro en los números y las palabras sueltas.",
-    "Una palabra suelta sin puntuación se cierra con punto, como antes, pero también se le recorta el silencio final a 70 ms: entonación normal y sin medio segundo de pausa detrás.",
-    "Un trozo de varias palabras sigue cerrándose con coma y con la cola recortada, que es lo que une las frases que el lector manda partidas."
-   ]
-  },
-  {
-   "versionCode": 100,
-   "versionName": "9.29",
-   "date": "2026-12-18",
-   "notes": [
-    "Si el lector de pantalla manda un trozo de frase en vez de la frase entera, ese trozo ya no se cierra con punto. Se cierra con coma, que es la entonación de continuación del motor, y se le recorta el silencio final a 70 milisegundos.",
-    "Antes, un trozo sin puntuación recibía un punto: entonación final y medio segundo de silencio en cada unión, que es lo que hacía que todo sonara a exclamación y que las pausas fueran largas.",
-    "Una frase que llega entera y acaba en punto, interrogación o exclamación se queda exactamente como estaba: nada de esto la toca.",
-    "No se guarda nada ni se espera: el texto se sintetiza en cuanto llega, así que la latencia es la misma de antes."
-   ]
-  },
-  {
-   "versionCode": 99,
-   "versionName": "9.28",
-   "date": "2026-12-18",
-   "notes": [
-    "Arreglado un quiebre en la unión de cada trozo que metí en la 9.25: con el volumen por encima del 100 %, los últimos 5 ms que retiene el limitador se entregaban antes del audio que faltaba, así que sonaban delante de su sitio. Eso se oye como un corte en la voz al final de cada trozo.",
-    "Ahora esos 5 ms se entregan al final, cuando ya está todo el audio de la pieza. Al 100 % no cambia nada, porque el limitador no se usa."
-   ]
-  },
-  {
-   "versionCode": 98,
-   "versionName": "9.27",
-   "date": "2026-12-18",
-   "notes": [
-    "El registro del motor apunta ahora cada frase que llega del lector de pantalla: cuántos caracteres trae, cuántos milisegundos pasaron desde la anterior, cuántas han llegado en los últimos dos segundos y con qué termina. Sirve para ver si el lector manda la frase entera o la trocea, que es lo que explicaría que todo suene a exclamación.",
-    "Nada más cambia en esta versión: es la misma 9.26 con ese dato más en el registro."
-   ]
-  },
-  {
-   "versionCode": 97,
-   "versionName": "9.26",
-   "date": "2026-12-18",
-   "notes": [
-    "Arreglado el bloque de ajustes de los WAV del Historial: se estaba escribiendo dentro del trozo de audio, con el tamaño de «data» contando esos bytes. Ningún lector lo encontraba, y todos los reproductores decodificaban esos 130 bytes como un pequeño ruido al final de cada frase.",
-    "Ahora el trozo de audio lleva su tamaño real y el bloque de ajustes va detrás, donde cualquier programa de audio lo lee como comentario y nadie lo reproduce como sonido.",
-    "Al compartir una entrada del Historial se corrige el archivo si venía mal escrito, y si es de las de antes, cuando no se guardaban los ajustes, se le añade el bloque con los datos de esa entrada."
-   ]
-  },
-  {
-   "versionCode": 96,
-   "versionName": "9.25",
-   "date": "2026-12-18",
-   "notes": [
-    "El volumen por encima del 100 % ya no aplasta la voz. Antes, todo lo que pasaba de tres cuartos de escala se doblaba con una curva fija: medido en la voz de Jorge al 200 %, el cuerpo subía 5,6 dB y los picos solo 0,4, y un tono salía con 20 % de distorsión. Eso es lo que sonaba a grito.",
-    "Ahora se aplica la ganancia y solo se recogen los picos, con cinco milisegundos de anticipación y una relajación de 80: el cuerpo conserva su dinámica y únicamente se tocan los transitorios que pasarían del techo. En la voz de Jorge al 200 % el limitador toca 2 de cada 1000 muestras, frente a 17 de cada 1000 que deformaba la curva anterior.",
-    "Al 100 % el audio sale exactamente igual que antes, muestra por muestra: es la voz tal como la hace el motor.",
-    "El control de volumen llega hasta 200 %. Por encima de ahí ya no se oye más fuerte (del 200 al 300 el cuerpo sube 0,7 dB) y solo se gana distorsión.",
-    "La línea que guarda cada audio ya no escribe «mezcla con null» cuando la mezcla está encendida sin voz compañera: si no hay compañera, el campo no aparece.",
-    "Si el volumen guardado no es uno de los pasos del control, la fila lo muestra tal cual (por ejemplo 186 %), en vez de enseñar el paso más cercano mientras aplica otro número."
-   ]
-  },
-  {
-   "versionCode": 95,
-   "versionName": "9.24",
-   "date": "2026-12-18",
-   "notes": [
-    "Rastro por pedido en el registro del motor, para cazar el «se queda pegado»: cada frase deja una línea con su número, cuánto esperó al motor, cuántos trozos trae, si entregó audio o se descartó por otra frase, en qué trozo se abandonó y si el invitado estaba arrancado, detenido o sucio.",
-    "Vigilante: si un pedido se queda más de cinco segundos en un trozo, o el motor más de diez con el turno cogido, escribe el estado exacto en ese momento (pedido, trozo, invitado, quién tiene el turno, cuántos esperan).",
-    "Cuando se interrumpe una frase a media pieza, el invitado se marca como sucio y la frase siguiente lo reinicia en vez de reutilizarlo a medias."
-   ]
-  },
-  {
-   "versionCode": 94,
-   "versionName": "9.23",
-   "date": "2026-12-18",
-   "notes": [
-    "Nueva sección «Voces instaladas» en Voz: dice qué voces están y, si falta alguna, cuál y qué archivo le falta. Sin el archivo .sde la voz no habla, y ahora eso se ve en vez de quedarse en silencio.",
-    "Al abrir la aplicación se comprueba si están las voces. Si faltan, un diálogo lo dice con dos botones, «Ahora no» e «Instalar voces».",
-    "«Instalar voces» descarga el paquete (283 MB) desde el enlace del paquete, lo comprueba archivo por archivo contra una lista con tamaños y huellas, y lo instala en /sdcard/LoquendoTTS.",
-    "La instalación se prepara en una carpeta temporal dentro del mismo almacenamiento y solo se mueve a su sitio cuando todo está completo y comprobado: una descarga cortada o un archivo dañado no dejan una voz a medias. El último paso es un renombrado, no una copia de 278 MB.",
-    "Antes de empezar se comprueba el espacio libre y, si no cabe, se dice cuánto falta. Todo se anuncia: descarga, pasos del 10 por ciento, comprobación, instalación y el resultado con las voces que quedaron.",
-    "Al terminar dice que hay que cerrar y volver a abrir la aplicación para que las voces aparezcan, y ofrece cerrarla.",
-    "Si el enlace falla (cuota de Drive, página web en vez del archivo, sin red) se dice el motivo y qué hacer, en vez de quedarse esperando.",
-    "El instalador de un zip elegido a mano ahora acepta también los paquetes que traen las carpetas en la raíz del zip, como este, y no solo los que traen una carpeta LoquendoTTS."
-   ]
-  },
-  {
-   "versionCode": 93,
-   "versionName": "9.22",
-   "date": "2026-12-18",
-   "notes": [
-    "Nueva casilla en Voz, en la sección de velocidad, tono y volumen: «Ignorar parámetros del sistema». Apagada, manda lo que pide el lector de pantalla, como antes. Encendida, la velocidad y el tono son los de esta pantalla y lo que pida el lector se ignora.",
-    "El volumen es siempre el de esta pantalla en los dos casos: Android no le pasa un volumen al motor, así que la casilla no lo toca ni lo puede poner a cero.",
-    "El registro del motor dice ahora de dónde salieron la velocidad y el tono, «fuente: sistema» o «fuente: aplicación», junto a los valores. También va escrito dentro de los WAV que guarda el Historial y de los que hace la prueba, para que un archivo suelto diga con qué se hizo.",
-    "La copia de seguridad incluye ahora los ajustes de Pronunciación, que antes se quedaban fuera: al restaurar en otro teléfono volvía todo menos eso.",
-    "El diálogo de restaurar cuenta lo que trae el archivo, no lo que hay en el teléfono: ajustes, entradas y diccionarios con el activo, y ajustes de pronunciación.",
-    "El resumen de la pantalla de copia dice cuántos diccionarios hay, cuántas entradas y cuál está activo."
-   ]
-  },
-  {
-   "versionCode": 92,
-   "versionName": "9.21",
-   "date": "2026-12-18",
-   "notes": [
-    "El actualizador lee el manifiesto con la forma del suyo: una entrada por arquitectura y un universal de respaldo. Elige el APK que corresponde al teléfono y comprueba el SHA-256, el paquete y la firma de ese, no de otro.",
-    "Si la versión nueva no trae un APK para este teléfono ni un universal, no se ofrece: antes se habría descargado uno que el instalador rechaza.",
-    "El manifiesto de antes se sigue entendiendo, con un solo APK, así que nada deja de funcionar por este cambio.",
-    "La publicación escribe la lista de arquitecturas y sigue dejando el campo de un solo APK para quien lea el manifiesto a la antigua."
-   ]
-  },
-  {
-   "versionCode": 91,
-   "versionName": "9.20",
-   "date": "2026-12-18",
-   "notes": [
-    "Quitado «Instalar un APK del almacenamiento» de Actualizaciones: la aplicación ya tiene actualizador, y él quiere que el actualizador haga lo mismo que el suyo.",
-    "Al comprobar una descarga ya no hay que pulsar un segundo botón: si el archivo es de esta aplicación, más nuevo y con la misma firma, se abre el instalador directamente.",
-    "La comprobación al iniciar es una vez por apertura, no una vez al día, y enseña un diálogo con los cambios y dos botones, «Ahora no» y «Actualizar ahora», como el suyo. «Ahora no» no vuelve a avisar de esa versión al abrir; buscar a mano sí la enseña.",
-    "El manifiesto se comprueba antes de creerlo: tiene que ser de esta aplicación y de un Android que la soporte."
-   ]
-  },
-  {
-   "versionCode": 90,
-   "versionName": "9.19",
-   "date": "2026-12-18",
-   "notes": [
-    "Quitada la pantalla de registro de cambios, que ya no tenía forma de abrirse. Los cambios de la versión se ven en el diálogo de Actualizaciones, como en su aplicación.",
-    "El registro completo sigue dentro de la aplicación y en el repositorio, pero ya no ocupa una pantalla."
-   ]
-  },
-  {
-   "versionCode": 89,
-   "versionName": "9.18",
-   "date": "2026-12-18",
-   "notes": [
-    "El diálogo de cambios de la versión queda con un solo botón, Cerrar, como el suyo. Quitado el botón que abría la lista de versiones anteriores.",
-    "El registro completo sigue en el repositorio y en las notas de cada publicación.",
-    "Se mantiene «Instalar un APK del almacenamiento», que es nuestro y él pidió: la salida para cuando la descarga no es una opción."
-   ]
-  },
-  {
-   "versionCode": 88,
-   "versionName": "9.17",
-   "date": "2026-12-18",
-   "notes": [
-    "Menú principal igual al suyo: diez categorías, en su orden y con su nombre, sacadas de su pantalla principal y no de nuestras pantallas.",
-    "Quitada «Probar la voz» de la lista: en su aplicación no es una categoría, es la sección «Prueba tus ajustes» dentro de Voz, y ahí ya estaba.",
-    "Quitado «Cambios» de la lista: en su aplicación el registro de cambios está dentro de Actualizaciones, como una fila que abre un diálogo con lo de la versión instalada.",
-    "Actualizaciones queda en su orden: buscar, ver cambios de la versión actual, versión, código, edición, las tres arquitecturas y el interruptor de comprobar al iniciar.",
-    "Desde ese diálogo se puede abrir la lista completa de versiones anteriores, que aquí sí existe porque el registro viaja dentro de la aplicación."
-   ]
-  },
-  {
-   "versionCode": 87,
-   "versionName": "9.16",
-   "date": "2026-12-18",
-   "notes": [
-    "El diagnóstico muestra ahora el registro del servicio, no solo el del motor.",
-    "Ahí está la línea de cada frase, con la velocidad y el tono que pidió el sistema y los que se mandaron al motor, además del valor antes de nuestro recorte.",
-    "Así, si el sistema pide una velocidad muy baja, se ve en pantalla en vez de quedar escondida detrás del mínimo de la aplicación. Se copia con Copiar diagnóstico."
-   ]
-  },
-  {
-   "versionCode": 86,
-   "versionName": "9.15",
-   "date": "2026-12-18",
-   "notes": [
-    "Texto largo: un trozo cortado a la mitad ya no termina en punto.",
-    "El punto al final de un trozo le daba al motor un final de frase, y como el texto largo se parte en varios trozos, cada corte sonaba a frase terminada: el conjunto se oía como si estuviera exclamando todo el rato.",
-    "Ahora el último trozo termina en punto y los demás, si no traen ya su propia puntuación, terminan en coma, que es la entonación de continuación del motor.",
-    "No cambia nada en una frase corta: se sigue enviando entera, de una sola vez."
-   ]
-  },
-  {
-   "versionCode": 85,
-   "versionName": "9.14",
-   "date": "2026-12-18",
-   "notes": [
-    "Arreglado el compresor de la cadena de efectos: se comía el margen y recortaba.",
-    "Llevaba una ganancia de compensación fija de x1.4 (+2.9 dB) que, sobre una voz que ya viene cerca del máximo, dejaba el pico en +2.07 dBFS. El recorte duro que viene después lo convertía en distorsión: 170 muestras al tope en una sola frase.",
-    "Quitada esa compensación y añadido un techo: si el material se pasa, se baja el conjunto lo justo para dejarlo en -1 dBFS, y la salida usa la misma curva suave que el resto de la cadena.",
-    "Medido con una frase suya: antes +2.07 dBFS con 170 muestras recortadas; ahora -1.00 dBFS y cero muestras al tope, también con el volumen al 200 %."
-   ]
-  },
-  {
-   "versionCode": 84,
-   "versionName": "9.13",
-   "date": "2026-12-18",
-   "notes": [
-    "Cambiado el remuestreo de 44 kHz a 48 kHz. Antes era una interpolación lineal entre muestras; ahora es un filtro polifásico de 384 coeficientes con ventana Kaiser.",
-    "La interpolación lineal se comía 1.3 dB entre 8 y 12 kHz y 2.3 dB entre 12 y 16 kHz, y dejaba imágenes entre 22 y 24 kHz.",
-    "Medido con el nuevo filtro: plano hasta 16 kHz (0.00 dB), -0.14 dB a 18 kHz, y las imágenes por debajo de -79 dB.",
-    "El filtro guarda su estado entre bloques, así que el corte entre bloques no se oye: la salida por bloques es idéntica bit a bit a la de una sola pasada."
-   ]
-  },
-  {
-   "versionCode": 83,
-   "versionName": "9.12",
-   "date": "2026-12-18",
-   "notes": [
-    "Encontrada la causa del silencio al mover un deslizador, y no era la latencia: era el número.",
-    "La orden que se le manda al motor lleva tres campos: velocidad, tono y el texto. Quedaba un tercer número que se leía como volumen, así que un texto que empieza por número, como «65» o «70», perdía su número por el camino y el motor recibía una frase vacía. Peor: con volumen 65 el motor se calla, que es un comportamiento suyo que ya habíamos medido.",
-    "Quitado ese tercer número. Ahora cualquier cosa después de la velocidad y el tono es texto, tal cual.",
-    "Medido: veinte frases seguidas de tres caracteres, del 65 al 160, todas responden con audio, unas 100 ms cada una, dos segundos las veinte. Antes de arreglarlo, la mayoría no devolvía nada o devolvía cero bytes.",
-    "Además, una frase que ya fue reemplazada por otra más nueva se descarta antes de empezar, y una interrumpida a mitad se abandona sin arranque en frío; el historial se escribe en segundo plano."
-   ]
-  },
-  {
-   "versionCode": 82,
-   "versionName": "9.11",
-   "date": "2026-12-18",
-   "notes": [
-    "Arreglado el silencio con frases muy seguidas, como cuando TalkBack anuncia cada paso de un deslizador.",
-    "Antes, una frase que ya había sido reemplazada por otra más nueva se renderizaba igual, y si además el invitado se había detenido, se pagaba un arranque en frío por una frase que nadie iba a oír. En una ráfaga de veinte, la cola crecía hasta que dejaba de sonar nada.",
-    "Ahora una frase superada se descarta antes de empezar, y una que se interrumpe a mitad se abandona sin arranque en frío: solo se oye la última.",
-    "El historial se escribe en segundo plano, así que la frase siguiente no espera al disco."
-   ]
-  },
-  {
-   "versionCode": 81,
-   "versionName": "9.10",
-   "date": "2026-12-18",
-   "notes": [
-    "Pantalla principal: cada categoría lleva su icono, como las de Reloquence, dibujado con las mismas formas simples que el icono de la aplicación."
-   ]
-  },
-  {
-   "versionCode": 80,
-   "versionName": "9.9",
-   "date": "2026-12-18",
-   "notes": [
-    "Historial: cada audio guardado lleva ahora dentro del propio archivo la voz, la velocidad, el tono y el volumen con los que se hizo, en un bloque de comentario que cualquier programa de audio muestra. Así, cuando compartas una frase del historial, el archivo dice qué la produjo sin que nadie tenga que adivinarlo.",
-    "La lista del historial muestra esos mismos datos debajo de cada frase.",
-    "Diccionario: cada biblioteca tiene su idioma, como en Reloquence."
-   ]
-  },
-  {
-   "versionCode": 79,
-   "versionName": "9.8",
-   "date": "2026-12-18",
-   "notes": [
-    "Voz, Efectos de audio, Registro de cambios y Actualizaciones, rehechas con la forma de Reloquence: una fila por ajuste, el nombre a la izquierda y su valor a la derecha, y la fila abre la lista de valores. Antes cada opción se dibujaba como un botón de radio o una lista desplegable, y diez bandas del ecualizador eran diez listas.",
-    "Efectos de audio con las secciones de Reloquence: perfil, ecualizador, color, ambiente, dinámica y modulación, con los trece efectos nuevos dentro.",
-    "Registro de cambios: primero lo de la versión instalada, entero, y debajo la lista de versiones anteriores; cada una abre sus cambios. Con setenta versiones ya no es un muro de texto.",
-    "Actualizaciones: versión, código, edición y arquitecturas como filas de dato, y el interruptor Comprobar al iniciar, que como mucho una vez al día avisa de una versión nueva sin descargar ni instalar nada. Un prelanzamiento nunca avisa."
-   ]
-  },
-  {
-   "versionCode": 78,
-   "versionName": "9.7",
-   "date": "2026-12-18",
-   "notes": [
-    "Arreglado el corte entre trozos. Un trozo que no acababa en puntuación se quedaba sin el silencio final y el siguiente empezaba encima de la última palabra; ahora se le añade el punto antes de mandarlo al motor, que es lo que le da su pausa natural y le deja la última palabra entera.",
-    "Medido: el mismo fragmento sin punto acaba con 0,000 s de silencio; con punto, con 0,497 s y la palabra completa. Cuatro trozos de la misma frase miden exactamente lo mismo que la frase entera de una vez: 3,709 s cada uno y 98,9 Hz, igual que el entero."
-   ]
-  },
-  {
-   "versionCode": 77,
-   "versionName": "9.6",
-   "date": "2026-12-18",
-   "notes": [
-    "Voz: mezcla de dos voces. Una dice un turno y la otra el siguiente, cada 8, 12, 16, 24, 32, 48 o 64 palabras, con la voz compañera que elijas. Se dice claro en la pantalla: cada cambio de voz reinicia el motor y eso se oye como una pausa de un tercio de segundo.",
-    "Voz: botón Restablecer la voz a los valores iniciales, con confirmación. Los perfiles guardados no se tocan."
-   ]
-  },
-  {
-   "versionCode": 76,
-   "versionName": "9.5",
-   "date": "2026-12-18",
-   "notes": [
-    "Los trece efectos de audio que faltaban, todos apagados de fábrica: ecualizador de diez bandas, presencia, corte de graves, excitador, calidez de cinta, anti-siseo con profundidad, puerta de ruido, refuerzo de la compresión, normalizador, velocidad del temblor, coro, bitcrusher con bits, flanger, phaser, vibrato, ringmod, tiempo y nivel del eco, y tamaño de la sala.",
-    "Nada cambia para quien no los encienda: con todo apagado el audio es el mismo de antes.",
-    "Árbol de accesibilidad: cada pantalla tiene ahora «Copiar árbol de esta pantalla», que guarda y copia lo que encuentra el lector de pantalla, en orden, con su papel y su etiqueta. En Registro de errores están «Compartir árbol de las pantallas» y «Borrar árbol» para enviarlos todos de una vez.",
-    "Probados los efectos por separado con un tono: ninguno se pasa, ninguno da valores imposibles, el silencio sigue siendo silencio, y un minuto de audio con trece efectos encendidos tarda 0,8 s."
-   ]
-  },
-  {
-   "versionCode": 75,
-   "versionName": "9.4",
-   "date": "2026-12-18",
-   "notes": [
-    "La búsqueda de la pantalla principal encuentra ahora cualquier ajuste por su nombre, no solo la categoría: abreviaturas, perfiles de voz, perfiles de efectos, orden del diccionario, borrar registro, licencia, contacto y el resto."
-   ]
-  },
-  {
-   "versionCode": 74,
-   "versionName": "9.3",
-   "date": "2026-12-18",
-   "notes": [
-    "Efectos de audio: perfiles con nombre, como en Reloquence. Guarda el preset, el volumen, los graves, los agudos y los cuatro interruptores bajo un nombre, aplícalo de un toque, bórralo o compártelo como archivo de texto.",
-    "Importar perfil: pega el texto de un perfil compartido y queda guardado.",
-    "Botón Apagar todos los efectos, que vuelve todo a Natural de una vez.",
-    "Los perfiles van dentro de la copia de seguridad, porque viven en el mismo archivo de ajustes."
-   ]
-  },
-  {
-   "versionCode": 73,
-   "versionName": "9.2",
-   "date": "2026-12-18",
-   "notes": [
-    "Acerca de, con la forma de Reloquence: versión y código, quién lo hizo, los medios de contacto (WhatsApp, Instagram, grupo de soporte y Telegram), el motor y las voces, y la licencia GPLv3 con su enlace.",
-    "Registro de errores: botón Borrar registro, con confirmación, que borra el registro del motor y el de la aplicación. Antes se podía activar el registro y no había forma de vaciarlo desde la app."
-   ]
-  },
-  {
-   "versionCode": 72,
-   "versionName": "9.1",
-   "date": "2026-12-18",
-   "notes": [
-    "Pantalla de Diccionario rehecha con la forma de Reloquence: barra arriba con Atrás, el diccionario en uso y cuántas palabras, el buscador y Más opciones; la lista en medio, una palabra por fila con su lectura debajo, y al tocar una fila se cambia; barra abajo con biblioteca, vaciar, exportar, importar y añadir palabra.",
-    "Más opciones reúne selección múltiple, orden del diccionario (sin ordenar, alfabético, más larga primero, más corta primero), añadir varias y quitar repetidas.",
-    "Exportar pregunta el formato: .cfd de Eloquence (UTF-16BE con BOM y CRLF, como el ELOQMAIN.CFD original) o .reloqdic tabulado. Después pregunta el nombre y comparte el archivo.",
-    "Tocar una palabra abre su cambio, con Eliminar dentro, en vez de un botón Quitar por fila."
-   ]
-  },
-  {
-   "versionCode": 71,
-   "versionName": "9.0",
-   "date": "2026-12-18",
-   "notes": [
-    "Texto largo arreglado. El texto se parte en trozos de 500 caracteres y se sintetiza trozo a trozo, así que ya no hay un límite práctico de largo.",
-    "Se parte por final de frase, luego por coma, luego por espacio, y nunca dentro de una abreviatura (Dr., Sr., pág., 3:00 p. m.), un número con separador (3,1416, 1.500, 2:30), un acrónimo ni un paréntesis.",
-    "El primer trozo suena mientras se prepara el segundo: medido en el banco, un texto de 2.239 caracteres empieza a sonar en 0,8 s en vez de 3,5 s.",
-    "Si un trozo falla, se anota en el registro y se sigue con el siguiente; no se pierde el resto.",
-    "El audio ya no se acumula en memoria: se escribe a un archivo mientras se entrega, que es lo que hacía fallar el motor con textos largos.",
-    "Probar la voz también parte el texto, así que lo que se oye ahí es lo que dirá TalkBack."
-   ]
-  },
-  {
-   "versionCode": 70,
-   "versionName": "8.4",
-   "date": "2026-12-18",
-   "notes": [
-    "Diccionario: buscar dentro del diccionario, por la palabra o por cómo se lee.",
-    "Diccionario: marcar varias entradas y quitarlas de una vez, con Marcar las que se ven y Desmarcar.",
-    "Diccionario: detecta palabras repetidas con distinta pronunciación, dice cuáles son y deja una de cada una.",
-    "Diccionario: bibliotecas con nombre. Puedes tener varios diccionarios y usar uno a la vez; el que está en uso es el que se aplica al hablar.",
-    "La copia de seguridad lleva ahora todos los diccionarios, no solo el que está en uso, y sigue abriendo copias antiguas."
-   ]
-  },
-  {
-   "versionCode": 69,
-   "versionName": "8.3",
-   "date": "2026-12-18",
-   "notes": [
-    "Voz: la prueba ahora está arriba, con una caja para escribir lo que quieras oír. Antes había que salir de la pantalla para escuchar un cambio.",
-    "Perfiles de voz: guarda la voz, la velocidad, el tono y el volumen con un nombre, y cámbialos de golpe. Se pueden renombrar y eliminar, y van incluidos en la copia de seguridad.",
-    "El realce de cuerpo y el subgraves de Reloquence están en Efectos de audio, que es donde de verdad se aplican aquí: al audio ya generado. La voz en vivo no se toca."
-   ]
-  },
-  {
-   "versionCode": 68,
-   "versionName": "8.2",
-   "date": "2026-12-18",
-   "notes": [
-    "Nueva pantalla Pronunciación, la que faltaba de Reloquence.",
-    "Expandir abreviaturas: Dr. se dice doctor, pág. se dice página, etc. se dice etcétera, en español e inglés.",
-    "Omitir lo que va entre paréntesis: las notas al margen dejan de leerse.",
-    "Quitar códigos de voz: los códigos de Eloquence que un diccionario importado pudiera traer ya no se dicen en voz alta.",
-    "Forzar cómo se leen los números: por dígito, en grupos de 2 a 10, o todo corrido, con una regla distinta para números cortos, medianos y largos. Un teléfono ya se puede leer por dígitos y un año como año.",
-    "La pantalla dice también lo que este motor no permite, en vez de mostrar controles que no hacen nada: aquí no hay pausas que acortar ni detección de idioma."
-   ]
-  },
-  {
-   "versionCode": 67,
-   "versionName": "8.1",
-   "date": "2026-12-18",
-   "notes": [
-    "Tono: arreglado un fallo de verdad. El motor guardaba el último tono absoluto que se le mandó, y al 100 % no se le mandaba nada, así que un solo movimiento del control dejaba todas las frases siguientes más agudas para siempre.",
-    "Ahora se le manda el tono de la voz en cada frase, también al 100 %. Medido: 99,1 Hz al 100 %, 132,5 Hz al 136 %, y al volver al 100 % otra vez 99,1 Hz.",
-    "Eso explica lo de «más agudo de lo que debería» sin que fuera el sistema."
-   ]
-  },
-  {
-   "versionCode": 66,
-   "versionName": "8.0",
-   "date": "2026-12-18",
-   "notes": [
-    "Latencia: una interrupción corta ya no apaga el motor. Antes, cada frase nueva pagaba un arranque en frío de unos 0,36 s; ahora el motor sigue caliente y la siguiente frase empieza enseguida.",
-    "El audio se sigue entregando por bloques mientras el motor escribe, con lecturas cada 15 ms en vez de cada 30.",
-    "El registro anota el tiempo de arranque del motor, el de generación, el del primer bloque y el total, para medir la latencia con números."
-   ]
-  },
-  {
-   "versionCode": 65,
-   "versionName": "7.9",
-   "date": "2026-12-18",
-   "notes": [
-    "El diccionario acepta diccionarios de otros programas: el formato .cfd de Eloquence (UTF-16 o UTF-8, ocho campos por línea) y los archivos de texto con tabulador, igual, dos puntos o flecha.",
-    "También lee nuestras extensiones .alok y .alokdik, y aguanta comentarios y secciones de otros formatos.",
-    "Los espacios raros de Eloquence (el de «a. m.») se normalizan, así que esas entradas sí cambian la palabra."
-   ]
-  },
-  {
-   "versionCode": 64,
-   "versionName": "7.8",
-   "date": "2026-12-18",
-   "notes": [
-    "Permisos: una pantalla que dice si el acceso a los archivos, la instalación de actualizaciones, la batería y las notificaciones están concedidos.",
-    "Cada permiso abre la pantalla del sistema donde se cambia, y el estado se actualiza al volver."
-   ]
-  },
-  {
-   "versionCode": 63,
-   "versionName": "7.7",
-   "date": "2026-12-18",
-   "notes": [
-    "Copia de seguridad: crea un archivo .alokbkp con todos los ajustes y el diccionario, y lo restaura después.",
-    "Restablecer los ajustes vuelve a empezar sin tocar las voces instaladas, y pide confirmación.",
-    "La pantalla dice cuántos ajustes y cuántas entradas de diccionario hay ahora mismo."
-   ]
-  },
-  {
-   "versionCode": 62,
-   "versionName": "7.6",
-   "date": "2026-12-18",
-   "notes": [
-    "El audio de trabajo se borra en cuanto queda guardado en el Historial: la caché ya no acumula archivos de frases viejas.",
-    "«Borrar historial» pide confirmación y borra todas las frases y sus audios de una vez.",
-    "El Historial dice en la pantalla qué guarda, cuántas guarda y cómo borrarlo."
-   ]
-  },
-  {
-   "versionCode": 61,
-   "versionName": "7.5",
-   "date": "2026-12-18",
-   "notes": [
-    "Quitado el botón «Enviar el último audio»: mandaba el archivo de audio del motor, que podía ser de otra frase, incluso de una que no escribió él.",
-    "Para compartir un audio está el Historial, donde cada frase dice qué texto es, con qué voz, a qué hora y cuánto dura.",
-    "El Historial explica en la pantalla qué guarda y cuánto: las últimas 50 frases y hasta 20 MB."
-   ]
-  },
-  {
-   "versionCode": 60,
-   "versionName": "7.4",
-   "date": "2026-12-18",
-   "notes": [
-    "Volumen: nuevo control en Voz, del 0 al 500 por ciento, con 100 como el nivel del propio motor. Es lo que faltaba para que suene más fuerte.",
-    "El volumen se aplica al audio con un limitador suave, así que por encima de 100 sube sin crujir.",
-    "Los títulos de las pantallas son los de Reloquence: Voz, Diccionario, Efectos de audio, Historial, Registro de errores, Actualizaciones, Acerca de."
-   ]
-  },
-  {
-   "versionCode": 59,
-   "versionName": "7.3",
-   "date": "2026-12-18",
-   "notes": [
-    "Diccionario: una palabra o una frase y cómo se tiene que leer. Se aplica al texto antes de que llegue al motor, también cuando habla el lector de pantalla.",
-    "Se pueden añadir de una en una o varias de golpe («palabra = cómo se lee» por línea), importar de un archivo, compartir el diccionario y borrarlo entero.",
-    "Coincide por palabras completas y sin distinguir mayúsculas ni acentos, y lo más largo gana: «EE. UU.» antes que «EE»."
-   ]
-  },
-  {
-   "versionCode": 58,
-   "versionName": "7.2",
-   "date": "2026-12-18",
-   "notes": [
-    "Diagnóstico muestra el pedido tal como llega de la aplicación que habla: la voz, la velocidad y el tono que pide. Sirve para saber si un tono raro viene de aquí o de fuera.",
-    "El control de velocidad de Ajustes de voz llega al 200 por ciento, con 100 como la velocidad original de la voz."
-   ]
-  },
-  {
-   "versionCode": 57,
-   "versionName": "7.1",
-   "date": "2026-12-18",
-   "notes": [
-    "Casilla «Registro de errores» en Diagnóstico: activa o desactiva el registro del motor, que con el registro activado escribe varios megabytes por sesión.",
-    "La pantalla principal sigue el orden de Reloquence y el buscador encuentra ajustes por su nombre, no solo categorías."
-   ]
-  },
-  {
-   "versionCode": 56,
-   "versionName": "7.0",
-   "date": "2026-12-18",
-   "notes": [
-    "Velocidad: el 100 % vuelve a ser la velocidad original de la voz. Hasta ahora el 100 % hablaba un 53 % más rápido de lo que la voz venía configurada, y eso es lo que hacía que sonaran distintas.",
-    "Medido con la frase de prueba: 1,652 s al 100 %, exactamente lo mismo que sin tocar la velocidad. Antes eran 1,083 s.",
-    "El control de velocidad ahora llega al 200 %: por encima de 100 acelera hasta el techo del motor, por debajo se hace más lento.",
-    "El registro del servicio anota la velocidad absoluta que se le manda al motor en cada frase."
-   ]
-  },
-  {
-   "versionCode": 55,
-   "versionName": "6.9",
-   "date": "2026-12-18",
-   "notes": [
-    "Actualizador en línea: consulta la lista de versiones publicada en el repositorio, muestra los cambios y descarga la versión nueva.",
-    "La descarga se comprueba con su SHA-256 y la firma del APK se compara con la de la aplicación instalada antes de instalar nada.",
-    "Registro de cambios dentro de la app, en Cambios.",
-    "Instalar un APK desde el almacenamiento sigue estando, como respaldo.",
-    "Ximena ya no aparece en la lista de voces: a su módulo le faltan los archivos .sde y el motor no puede cargarla. Volverá sola cuando el módulo esté completo.",
-    "Si una voz se omite, queda anotado en el registro: «voz omitida: Ximena (falta Ximena.sde)»."
-   ]
-  },
-  {
-   "versionCode": 54,
-   "versionName": "6.8",
-   "date": "2026-12-18",
-   "notes": [
-    "El motor vuelve a hablar en TalkBack: la síntesis se entrega dentro de la llamada del servicio, como exige Android.",
-    "El audio se entrega por bloques mientras el motor lo escribe, así una frase larga empieza a sonar antes de terminar.",
-    "Ningún bloque pasa de 8 KB, que es el límite del sistema.",
-    "Si el envío por bloques falla, la frase se entrega completa igual: nunca se queda muda."
-   ]
-  },
-  {
-   "versionCode": 53,
-   "versionName": "6.7",
-   "date": "2026-12-18",
-   "notes": [
-    "Intento de quitar la latencia con la síntesis fuera del hilo del servicio. Se retiró: dejaba el motor mudo."
-   ]
-  },
-  {
-   "versionCode": 52,
-   "versionName": "6.6",
-   "date": "2026-12-18",
-   "notes": [
-    "Historial: las últimas 50 frases, con el texto, la voz, la hora y la duración.",
-    "Cada frase se puede volver a oír y compartir.",
-    "Se guarda lo que de verdad sonó, y solo si se terminó de generar."
-   ]
-  },
-  {
-   "versionCode": 51,
-   "versionName": "6.5",
-   "date": "2026-12-18",
-   "notes": [
-    "Una frase nueva corta la anterior en vez de esperar a que termine.",
-    "El motor se reinicia solo cuando la frase anterior se queda a medias."
-   ]
-  },
-  {
-   "versionCode": 50,
-   "versionName": "6.4",
-   "date": "2026-12-18",
-   "notes": [
-    "Actualizaciones: se elige un APK y se comprueba que sea esta aplicación, más nueva y firmada con la misma clave.",
-    "El motor arranca con la voz guardada, no con Jorge, para que la primera frase no pague dos arranques."
-   ]
-  },
-  {
-   "versionCode": 49,
-   "versionName": "6.3",
-   "date": "2026-12-18",
-   "notes": [
-    "Interfaz nueva con tarjetas y buscador, con todas las pantallas legibles por TalkBack."
-   ]
-  },
-  {
-   "versionCode": 48,
-   "versionName": "6.2",
-   "date": "2026-12-18",
-   "notes": [
-    "Efectos: presets y ajustes de volumen, graves, agudos y ambiente sobre el audio generado.",
-    "Natural no toca el audio: suena igual que sin efectos."
-   ]
-  },
-  {
-   "versionCode": 47,
-   "versionName": "6.1",
-   "date": "2026-12-18",
-   "notes": [
-    "Ajustes de voz: lista de las siete voces, velocidad y tono, y Probar esta voz."
-   ]
-  },
-  {
-   "versionCode": 46,
-   "versionName": "6.0",
-   "date": "2026-12-18",
-   "notes": [
-    "Pantallas rehechas con componentes del sistema, sin bibliotecas externas.",
-    "Arreglos del instalador de voces y de global.ttsconf."
-   ]
-  }
- ]
+  "entries": [
+    {
+      "versionCode": 124,
+      "versionName": "9.53",
+      "date": "2026-12-24",
+      "notes": [
+        "Puntuación al final de la frase: una frase que acaba en punto se oía como si acabara en coma. Medido con el motor: con punto el tono cae de 110 a 72 Hz y deja 516 ms de silencio; con coma se queda en 112-114 Hz y deja 133 ms. El motor distinguía bien; el fallo era nuestro, que cerrábamos con coma la última pieza cuando el lector mandaba la frase sin el signo final. Ahora la última pieza se cierra siempre con punto, y el recorte del silencio final se queda solo para los cortes intermedios de un texto largo.",
+        "Frases grabadas del banco: el motor solo usa la grabación cuando recibe exactamente una de sus frases, con su signo; «ayuda!» sale grabada y «ayuda» se sintetiza. Como el lector de pantalla manda las frases sin el signo muchas veces, la grabación casi nunca entraba. Ahora la app lleva las listas del banco (260 frases de Jorge, 476 de Carlos, 287 de Leonor y 465 de Ximena) y, cuando lo que llega coincide con una de ellas, le manda al motor la forma exacta con su signo.",
+        "Diagnóstico dice en una línea si el archivo del teléfono declara el banco grabado, si las grabaciones están instaladas y cuántas frases del banco tiene la app para la voz elegida."
+      ]
+    },
+    {
+      "versionCode": 122,
+      "versionName": "9.51",
+      "date": "2026-12-24",
+      "notes": [
+        "Bancos de voz: la app reescribía el archivo de configuración del teléfono (global.ttsconf) y le quitaba la declaración del banco gilded, así que el motor dejaba de usar las grabaciones de Jorge, Carlos y Leonor y sintetizaba esas frases. Medido: «por favor!» pasaba de 85.218 bytes, que es la grabación, a 84.720, que es síntesis. Ahora el archivo se deja tal cual y esas frases vuelven a sonar como en el motor original, con sus respiraciones y sus sonidos grabados."
+      ]
+    },
+    {
+      "versionCode": 121,
+      "versionName": "9.50",
+      "date": "2026-12-24",
+      "notes": [
+        "Efectos de audio: se apagaban todos solos, sin avisar, en dos casos. Uno, si alguna vez se tocó la fila «Excitador», que guardaba un número donde el motor esperaba un interruptor y hacía fallar la comprobación entera. Dos, si quedó puesta la opción vieja «Voz cruda», que ya no tenía interruptor en pantalla desde la 9.38 y seguía desactivando volumen, limitador y todos los efectos. Ahora los efectos se aplican a la voz del lector.",
+        "Tono de Jorge, Carlos y Leonor: son las únicas tres voces con banco de frases grabadas. Cuando el texto coincidía con una de esas 448 frases, el motor dejaba de sintetizar y reproducía la grabación, que suena unos 30 Hz más aguda y 1,5 dB más fuerte: el cambio de tono a media locución. Ahora esas tres leen siempre con el banco sintetizado, igual que Esperanza, Diego y Francisca.",
+        "Con efectos encendidos ya no se arranca el motor por cada trozo: se usa el que ya estaba en marcha, así que poner el eco o el ecualizador no cuesta medio segundo por frase."
+      ]
+    },
+    {
+      "versionCode": 120,
+      "versionName": "9.49",
+      "date": "2026-12-19",
+      "notes": [
+        "Fuera la sección «Al hablar» y la fila «Juntar frases antes de hablar», con toda su lógica: cada trozo se vuelve a hablar en cuanto llega, como antes.",
+        "Se quedan lo aprobado de las builds anteriores: el diccionario que ya no se cierra, el permiso de notificaciones declarado y pedido, el techo de tono por voz, la previsualización a la velocidad correcta, la previsualización con la misma etapa de volumen y la frecuencia real en el archivo del Historial."
+      ]
+    },
+    {
+      "versionCode": 119,
+      "versionName": "9.48",
+      "date": "2026-12-19",
+      "notes": [
+        "Historial: el archivo guardado declaraba 48 kHz aunque las muestras son de 44 kHz, así que al reproducirlo sonaba un 9 % más rápido y un 9 % más agudo. Ahora declara la frecuencia real con la que se entregó.",
+        "Medido con un archivo suyo del Historial: declaraba 48000 Hz; sus 185.814 bytes son 1,935 s a 48 kHz y 2,111 s a 44 kHz. La diferencia es el 9 %."
+      ]
+    },
+    {
+      "versionCode": 118,
+      "versionName": "9.47",
+      "date": "2026-12-19",
+      "notes": [
+        "Voz, «Juntar frases antes de hablar»: encendido, espera hasta 150 ms a que llegue el trozo siguiente del lector y los sintetiza juntos. Apagado, habla cada trozo en cuanto llega.",
+        "El motivo, medido con la misma frase y la misma voz: dicha de una vez dura 1,653 s, con cresta 17,6 dB y variación de energía 3,8 dB; dicha en tres trozos dura 2,502 s, con cresta 19,6 dB y variación 5,6 dB. Cada trozo recibía entonación de final de frase, y eso es lo que se oye como una voz enérgica.",
+        "La espera no se acumula: el reloj empieza en el primer trozo pendiente, así que como mucho retrasa 150 ms la primera palabra. Si llegan tres trozos, habla sin esperar más."
+      ]
+    },
+    {
+      "versionCode": 117,
+      "versionName": "9.46",
+      "date": "2026-12-19",
+      "notes": [
+        "Registro: cada frase deja una línea con el nivel de lo que la aplicación entrega de verdad (media, pico, cresta y número de muestras). Sirve para compararlo con el WAV del motor y saber si la aplicación toca el audio o no.",
+        "Medido en el banco con el invitado de su build: a volumen 100 la aplicación entrega las muestras del motor sin tocar (la etapa de volumen devuelve el mismo bloque y el remuestreador de 44 a 48 kHz no cambia ni la media ni la cresta: −18,82 a −18,83 dBFS, pico 0,872, cresta 17,6 dB igual)."
+      ]
+    },
+    {
+      "versionCode": 116,
+      "versionName": "9.45",
+      "date": "2026-12-19",
+      "notes": [
+        "La previsualización aplica la misma etapa de volumen que la voz del lector. Antes escribía el audio del motor tal cual y el lector sí pasaba por la fila de Volumen, así que con el volumen por encima del 100 % el lector sonaba más fuerte y más comprimido que cualquier otra cosa. Ahora lo que se oye en la previsualización es lo que se va a oír por el lector."
+      ]
+    },
+    {
+      "versionCode": 115,
+      "versionName": "9.44",
+      "date": "2026-12-19",
+      "notes": [
+        "Tono: la casilla «Ignorar parámetros del sistema» se enciende una vez al actualizar. El cambio de la 9.39 solo valía para instalaciones que nunca hubieran tocado la casilla; si quedó guardada apagada, el valor guardado ganaba y las filas de velocidad, tono y volumen seguían sin llegar al motor. Ahora se pone encendida una vez y a partir de ahí manda lo que se elija en la pantalla.",
+        "Registro: una línea por frase con el tono que entra, de dónde viene y el valor absoluto que recibe el motor, para poder leerlo en Registro de errores sin adivinar.",
+        "Previsualización: hablaba 1,47 veces más rápido que la voz viva, porque el invitado por frase convierte el 100 % en el techo del motor (200) en vez de la velocidad normal (128). Medido: 1,121 s contra 1,653 s de la misma frase. Ahora la previsualización suena como lo que se oye por el lector de pantalla."
+      ]
+    },
+    {
+      "versionCode": 114,
+      "versionName": "9.43",
+      "date": "2026-12-19",
+      "notes": [
+        "Tono: el techo era 240 para todas las voces, y Esperanza y Francisca, que parten de 190, se plantaban en el 126 %: del 130 al 150 la fila no hacía nada. Ahora el techo es el 150 % de cada voz. Medido: Esperanza 229,8 Hz al 100 %, 297,3 al 130 % y 342,4 al 150 % (antes 130 y 150 daban lo mismo, 287,6); Jorge 102,6 / 126,8 / 153,9, igual que antes porque su 150 % nunca llegó al techo."
+      ]
+    },
+    {
+      "versionCode": 113,
+      "versionName": "9.42",
+      "date": "2026-12-19",
+      "notes": [
+        "Arreglado el cierre de la aplicación al abrir Diccionario. La 9.40 añadía el buscador dos veces, a la fila de arriba y a la pantalla: Android no admite que una vista tenga dos padres y la pantalla se caía al abrirse. Ahora tiene un solo padre, su propia fila.",
+        "Permiso de notificaciones: la aplicación no lo declaraba, así que Android ni siquiera ofrecía el interruptor y no había forma de concederlo. Ahora lo declara, lo pide una vez al abrir y se puede volver a pedir desde Permisos. Si dice que no, todo lo demás funciona igual: solo deja de poder avisar de una actualización descargada."
+      ]
+    },
+    {
+      "versionCode": 112,
+      "versionName": "9.41",
+      "date": "2026-12-19",
+      "notes": [
+        "Pronunciación: dos interruptores nuevos, los dos apagados, copiados de reloquenceTTS. «Decir los emojis por su nombre» y «Leer los símbolos Unicode» (flechas, formas, matemáticas, monedas). Antes el motor se los tragaba en silencio.",
+        "Los nombres salen de las tablas de CLDR que viajan con la aplicación, mil novecientas setenta entradas en español y el inglés como respaldo, más los nombres oficiales de Unicode para lo que no está en CLDR. Las banderas se dicen con su país; el tono de piel, el pegamento y la variación se resuelven como en su aplicación.",
+        "Siempre encendido, sin interruptor: el texto raro de otras aplicaciones se normaliza antes de leerlo. «𝐻𝑜𝑙𝑎» pasa a «Hola», «①②③» a «123» y los acentos descompuestos se recomponen."
+      ]
+    },
+    {
+      "versionCode": 111,
+      "versionName": "9.40",
+      "date": "2026-12-19",
+      "notes": [
+        "Diccionario: las acciones ya se ven. Biblioteca de diccionarios, exportar, importar, añadir una palabra y vaciar estaban en una barra al pie que había que arrastrar de lado para llegar a las de la derecha, así que en el teléfono solo se veía la lista. Ahora son cinco filas a lo ancho, una debajo de otra, encima de la lista.",
+        "Diccionario: el buscador tiene su propia fila. Antes compartía fila con Atrás, el título y Más opciones y quedaba en nada.",
+        "El resto de la lógica del diccionario ya estaba y sigue: bibliotecas con nombre e idioma, importar y exportar en los dos formatos, buscar, selección múltiple, orden de diccionario, añadir varias y quitar repetidas.",
+        "Mezcla de voces: con grupos de 16 palabras, cualquier frase corta era un solo trozo y la voz compañera no hablaba nunca. Ahora, si el texto no da para dos grupos, se parte en dos y las dos voces dicen algo."
+      ]
+    },
+    {
+      "versionCode": 110,
+      "versionName": "9.39",
+      "date": "2026-12-19",
+      "notes": [
+        "El botón «Más opciones» al lado de la fila de perfil, en Efectos y en Voz: guardar lo actual, compartir un perfil, exportar los perfiles a un archivo e importarlos desde un archivo. Antes eran cuatro filas sueltas en Efectos y dos en Voz.",
+        "Un perfil de efectos ahora guarda todo lo que se puede tocar: la ecualización y sus diez bandas, el corte de graves, la presencia, el excitador, la calidez, el anti-siseo, la puerta, el normalizador, el refuerzo, el bitcrusher, el coro, el flanger, el phaser, el vibrato, el ringmod, y el eco y la reverberación con sus valores. Antes solo guardaba el preset y las cuatro filas viejas.",
+        "La velocidad, el tono y el volumen de la pantalla Voz ahora mandan por defecto. Antes mandaba lo que pide el lector de pantalla y por eso mover las filas no cambiaba nada: el motor sí hace caso (medido: 2,58 s al 50 %, 1,65 s al 100 % y 1,08 s al 200 %; 86, 103 y 141 Hz de tono), pero no se le estaban enviando. La casilla «Ignorar parámetros del sistema» sigue ahí para volver al comportamiento de Android."
+      ]
+    },
+    {
+      "versionCode": 109,
+      "versionName": "9.38",
+      "date": "2026-12-19",
+      "notes": [
+        "El eco, la reverberación y el temblor ya hacen caso a sus filas. Antes la duración y el nivel del eco, el tamaño de la reverberación y la velocidad del temblor escribían un ajuste que nadie leía: moverlos no cambiaba nada. Medido: en la 9.37, eco al 90 % y eco al 25 % daban el mismo archivo byte a byte; en la 9.38 no.",
+        "El eco se aplica una sola vez. Estaba en dos sitios y con el eco encendido se sumaban los dos.",
+        "Fuera «Voz cruda» y el rótulo «Diagnóstico» que estaba dentro de Voz. La pantalla de Diagnóstico sigue igual, con su tarjeta, su registro y su interruptor."
+      ]
+    },
+    {
+      "versionCode": 108,
+      "versionName": "9.37",
+      "date": "2026-12-19",
+      "notes": [
+        "Cambiar la voz vale desde la frase siguiente, sin reiniciar la aplicación: manda la voz elegida en Voz, no la que pida el lector de pantalla.",
+        "Los efectos de audio, cuando están encendidos, se aplican a la voz viva y no solo al reproducir el Historial. Siguen apagados por defecto.",
+        "Fuera los textos explicativos: los de debajo de velocidad, tono, volumen, «Ignorar parámetros del sistema» y «Voz cruda», y los bloques «Lo que este motor no tiene» y «Lo que este motor no permite».",
+        "Fuera los párrafos de entrada de Pronunciación, Efectos, Historial, Copia de seguridad, Permisos, Registro de errores y Actualizaciones.",
+        "Queda el control, su nombre y su estado.",
+        "Fuera la etiqueta «Estado» que el lector anunciaba al final de varias pantallas: era un rótulo sin estado debajo. La línea de estado sigue, pero solo aparece cuando hay algo que decir."
+      ]
+    },
+    {
+      "versionCode": 107,
+      "versionName": "9.36",
+      "date": "2026-12-19",
+      "notes": [
+        "Acerca de, más corta: solo dos formas de contacto, WhatsApp y Telegram, como «Contactarme por WhatsApp» y «Contactarme por Telegram». El lector de pantalla ya no lee la dirección del enlace.",
+        "Quitados Instagram y el grupo de soporte.",
+        "Quitado el bloque del motor: la línea del motor, la de las voces con la nota de Ximena y el aviso de Nuance."
+      ]
+    },
+    {
+      "versionCode": 106,
+      "versionName": "9.35",
+      "date": "2026-12-18",
+      "notes": [
+        "Borrada la pantalla «Probar la voz»: ya no se abría desde ningún sitio, porque la prueba vive arriba en Voz. Una pantalla que no se puede alcanzar es peor que una que no existe, porque el siguiente que lea el código creerá que funciona."
+      ]
+    },
+    {
+      "versionCode": 105,
+      "versionName": "9.34",
+      "date": "2026-12-18",
+      "notes": [
+        "Todas las casillas de las pantallas son ahora filas que dicen cómo están y abren un diálogo con «Activado» y «Desactivado», como en su aplicación. Ya no hay interruptores sueltos: con el lector de pantalla, una fila que se recorre y se abre es más fácil que un control pequeño al lado.",
+        "Las explicaciones que repetían si algo estaba activado o desactivado ya no van en una línea aparte: van dentro de la propia fila, que dice el estado al recorrerla.",
+        "Quitado «Copiar árbol de esta pantalla» de todas las pantallas.",
+        "Quitado «Motor de voz del sistema» de la pantalla principal."
+      ]
+    },
+    {
+      "versionCode": 104,
+      "versionName": "9.33",
+      "date": "2026-12-18",
+      "notes": [
+        "El registro del motor apunta ahora con qué atributos de audio se reproduce lo que la aplicación entrega: uso, tipo de contenido, banderas y sesión. La pista no la crea la aplicación, la crea Android, y los atributos vienen de quien pide la voz o del valor por defecto del sistema.",
+        "Sirve para saber si el teléfono está aplicando procesado de voz a esa pista: si el lector de pantalla pide uso accesibilidad y contenido voz, muchos teléfonos, sobre todo Samsung, comprimen y realzan esa pista, y eso cambia lo que se oye aunque las muestras sean las mismas.",
+        "Nada más cambia en el audio."
+      ]
+    },
+    {
+      "versionCode": 103,
+      "versionName": "9.32",
+      "date": "2026-12-18",
+      "notes": [
+        "Fuera el remuestreo del camino normal. El motor entrega 44 kHz y ahora se declara esa misma frecuencia y se entrega su audio tal cual, sin convertir nada: la conversión la hace el sistema, igual que con cualquier aplicación que reproduzca 44 kHz.",
+        "No había motivo para convertir a 48 kHz; se hacía porque la pista se abría así. Cada muestra del motor pasaba por un filtro nuestro que no hacía ninguna falta.",
+        "Queda como respaldo: si un teléfono rechazara los 44 kHz, se abre a 48 kHz y se remuestrea, y el registro lo dice. En ese caso se avisa.",
+        "Con esto, la voz cruda y la normal son el mismo camino; la diferencia entre las dos es solo el volumen y el recorte de la cola."
+      ]
+    },
+    {
+      "versionCode": 102,
+      "versionName": "9.31",
+      "date": "2026-12-18",
+      "notes": [
+        "Nueva casilla en Voz, en una sección de Diagnóstico: «Voz cruda». Entrega exactamente lo que produce el motor, a 44 kHz, sin remuestreo, sin el control de volumen, sin efectos y sin recortar el silencio de la cola. Apagada por defecto.",
+        "Sirve para comparar: si con la casilla puesta suena bien y sin ella no, el problema está en lo que hacemos nosotros entre el motor y el altavoz; si suena igual de raro, está en el motor o en el paquete de voces.",
+        "Es una herramienta de diagnóstico, no un ajuste normal: con ella puesta no actúan el volumen ni los efectos.",
+        "Arreglado además un defecto del limitador que metí en la 9.25: adelantaba la señal cinco milisegundos y dejaba ese hueco de silencio al principio de cada trozo. Ahora no retrasa nada, y al 100 % el audio sale idéntico muestra por muestra."
+      ]
+    },
+    {
+      "versionCode": 101,
+      "versionName": "9.30",
+      "date": "2026-12-18",
+      "notes": [
+        "La coma de la 9.29 solo se pone cuando el trozo tiene más de una palabra. Medido en el banco con Jorge: «4» con coma termina en 226 Hz subiendo, y con punto termina en 86 Hz bajando; una coma detrás de una sola palabra la deja caliente y hacia arriba, que es justo lo que se oía raro en los números y las palabras sueltas.",
+        "Una palabra suelta sin puntuación se cierra con punto, como antes, pero también se le recorta el silencio final a 70 ms: entonación normal y sin medio segundo de pausa detrás.",
+        "Un trozo de varias palabras sigue cerrándose con coma y con la cola recortada, que es lo que une las frases que el lector manda partidas."
+      ]
+    },
+    {
+      "versionCode": 100,
+      "versionName": "9.29",
+      "date": "2026-12-18",
+      "notes": [
+        "Si el lector de pantalla manda un trozo de frase en vez de la frase entera, ese trozo ya no se cierra con punto. Se cierra con coma, que es la entonación de continuación del motor, y se le recorta el silencio final a 70 milisegundos.",
+        "Antes, un trozo sin puntuación recibía un punto: entonación final y medio segundo de silencio en cada unión, que es lo que hacía que todo sonara a exclamación y que las pausas fueran largas.",
+        "Una frase que llega entera y acaba en punto, interrogación o exclamación se queda exactamente como estaba: nada de esto la toca.",
+        "No se guarda nada ni se espera: el texto se sintetiza en cuanto llega, así que la latencia es la misma de antes."
+      ]
+    },
+    {
+      "versionCode": 99,
+      "versionName": "9.28",
+      "date": "2026-12-18",
+      "notes": [
+        "Arreglado un quiebre en la unión de cada trozo que metí en la 9.25: con el volumen por encima del 100 %, los últimos 5 ms que retiene el limitador se entregaban antes del audio que faltaba, así que sonaban delante de su sitio. Eso se oye como un corte en la voz al final de cada trozo.",
+        "Ahora esos 5 ms se entregan al final, cuando ya está todo el audio de la pieza. Al 100 % no cambia nada, porque el limitador no se usa."
+      ]
+    },
+    {
+      "versionCode": 98,
+      "versionName": "9.27",
+      "date": "2026-12-18",
+      "notes": [
+        "El registro del motor apunta ahora cada frase que llega del lector de pantalla: cuántos caracteres trae, cuántos milisegundos pasaron desde la anterior, cuántas han llegado en los últimos dos segundos y con qué termina. Sirve para ver si el lector manda la frase entera o la trocea, que es lo que explicaría que todo suene a exclamación.",
+        "Nada más cambia en esta versión: es la misma 9.26 con ese dato más en el registro."
+      ]
+    },
+    {
+      "versionCode": 97,
+      "versionName": "9.26",
+      "date": "2026-12-18",
+      "notes": [
+        "Arreglado el bloque de ajustes de los WAV del Historial: se estaba escribiendo dentro del trozo de audio, con el tamaño de «data» contando esos bytes. Ningún lector lo encontraba, y todos los reproductores decodificaban esos 130 bytes como un pequeño ruido al final de cada frase.",
+        "Ahora el trozo de audio lleva su tamaño real y el bloque de ajustes va detrás, donde cualquier programa de audio lo lee como comentario y nadie lo reproduce como sonido.",
+        "Al compartir una entrada del Historial se corrige el archivo si venía mal escrito, y si es de las de antes, cuando no se guardaban los ajustes, se le añade el bloque con los datos de esa entrada."
+      ]
+    },
+    {
+      "versionCode": 96,
+      "versionName": "9.25",
+      "date": "2026-12-18",
+      "notes": [
+        "El volumen por encima del 100 % ya no aplasta la voz. Antes, todo lo que pasaba de tres cuartos de escala se doblaba con una curva fija: medido en la voz de Jorge al 200 %, el cuerpo subía 5,6 dB y los picos solo 0,4, y un tono salía con 20 % de distorsión. Eso es lo que sonaba a grito.",
+        "Ahora se aplica la ganancia y solo se recogen los picos, con cinco milisegundos de anticipación y una relajación de 80: el cuerpo conserva su dinámica y únicamente se tocan los transitorios que pasarían del techo. En la voz de Jorge al 200 % el limitador toca 2 de cada 1000 muestras, frente a 17 de cada 1000 que deformaba la curva anterior.",
+        "Al 100 % el audio sale exactamente igual que antes, muestra por muestra: es la voz tal como la hace el motor.",
+        "El control de volumen llega hasta 200 %. Por encima de ahí ya no se oye más fuerte (del 200 al 300 el cuerpo sube 0,7 dB) y solo se gana distorsión.",
+        "La línea que guarda cada audio ya no escribe «mezcla con null» cuando la mezcla está encendida sin voz compañera: si no hay compañera, el campo no aparece.",
+        "Si el volumen guardado no es uno de los pasos del control, la fila lo muestra tal cual (por ejemplo 186 %), en vez de enseñar el paso más cercano mientras aplica otro número."
+      ]
+    },
+    {
+      "versionCode": 95,
+      "versionName": "9.24",
+      "date": "2026-12-18",
+      "notes": [
+        "Rastro por pedido en el registro del motor, para cazar el «se queda pegado»: cada frase deja una línea con su número, cuánto esperó al motor, cuántos trozos trae, si entregó audio o se descartó por otra frase, en qué trozo se abandonó y si el invitado estaba arrancado, detenido o sucio.",
+        "Vigilante: si un pedido se queda más de cinco segundos en un trozo, o el motor más de diez con el turno cogido, escribe el estado exacto en ese momento (pedido, trozo, invitado, quién tiene el turno, cuántos esperan).",
+        "Cuando se interrumpe una frase a media pieza, el invitado se marca como sucio y la frase siguiente lo reinicia en vez de reutilizarlo a medias."
+      ]
+    },
+    {
+      "versionCode": 94,
+      "versionName": "9.23",
+      "date": "2026-12-18",
+      "notes": [
+        "Nueva sección «Voces instaladas» en Voz: dice qué voces están y, si falta alguna, cuál y qué archivo le falta. Sin el archivo .sde la voz no habla, y ahora eso se ve en vez de quedarse en silencio.",
+        "Al abrir la aplicación se comprueba si están las voces. Si faltan, un diálogo lo dice con dos botones, «Ahora no» e «Instalar voces».",
+        "«Instalar voces» descarga el paquete (283 MB) desde el enlace del paquete, lo comprueba archivo por archivo contra una lista con tamaños y huellas, y lo instala en /sdcard/LoquendoTTS.",
+        "La instalación se prepara en una carpeta temporal dentro del mismo almacenamiento y solo se mueve a su sitio cuando todo está completo y comprobado: una descarga cortada o un archivo dañado no dejan una voz a medias. El último paso es un renombrado, no una copia de 278 MB.",
+        "Antes de empezar se comprueba el espacio libre y, si no cabe, se dice cuánto falta. Todo se anuncia: descarga, pasos del 10 por ciento, comprobación, instalación y el resultado con las voces que quedaron.",
+        "Al terminar dice que hay que cerrar y volver a abrir la aplicación para que las voces aparezcan, y ofrece cerrarla.",
+        "Si el enlace falla (cuota de Drive, página web en vez del archivo, sin red) se dice el motivo y qué hacer, en vez de quedarse esperando.",
+        "El instalador de un zip elegido a mano ahora acepta también los paquetes que traen las carpetas en la raíz del zip, como este, y no solo los que traen una carpeta LoquendoTTS."
+      ]
+    },
+    {
+      "versionCode": 93,
+      "versionName": "9.22",
+      "date": "2026-12-18",
+      "notes": [
+        "Nueva casilla en Voz, en la sección de velocidad, tono y volumen: «Ignorar parámetros del sistema». Apagada, manda lo que pide el lector de pantalla, como antes. Encendida, la velocidad y el tono son los de esta pantalla y lo que pida el lector se ignora.",
+        "El volumen es siempre el de esta pantalla en los dos casos: Android no le pasa un volumen al motor, así que la casilla no lo toca ni lo puede poner a cero.",
+        "El registro del motor dice ahora de dónde salieron la velocidad y el tono, «fuente: sistema» o «fuente: aplicación», junto a los valores. También va escrito dentro de los WAV que guarda el Historial y de los que hace la prueba, para que un archivo suelto diga con qué se hizo.",
+        "La copia de seguridad incluye ahora los ajustes de Pronunciación, que antes se quedaban fuera: al restaurar en otro teléfono volvía todo menos eso.",
+        "El diálogo de restaurar cuenta lo que trae el archivo, no lo que hay en el teléfono: ajustes, entradas y diccionarios con el activo, y ajustes de pronunciación.",
+        "El resumen de la pantalla de copia dice cuántos diccionarios hay, cuántas entradas y cuál está activo."
+      ]
+    },
+    {
+      "versionCode": 92,
+      "versionName": "9.21",
+      "date": "2026-12-18",
+      "notes": [
+        "El actualizador lee el manifiesto con la forma del suyo: una entrada por arquitectura y un universal de respaldo. Elige el APK que corresponde al teléfono y comprueba el SHA-256, el paquete y la firma de ese, no de otro.",
+        "Si la versión nueva no trae un APK para este teléfono ni un universal, no se ofrece: antes se habría descargado uno que el instalador rechaza.",
+        "El manifiesto de antes se sigue entendiendo, con un solo APK, así que nada deja de funcionar por este cambio.",
+        "La publicación escribe la lista de arquitecturas y sigue dejando el campo de un solo APK para quien lea el manifiesto a la antigua."
+      ]
+    },
+    {
+      "versionCode": 91,
+      "versionName": "9.20",
+      "date": "2026-12-18",
+      "notes": [
+        "Quitado «Instalar un APK del almacenamiento» de Actualizaciones: la aplicación ya tiene actualizador, y él quiere que el actualizador haga lo mismo que el suyo.",
+        "Al comprobar una descarga ya no hay que pulsar un segundo botón: si el archivo es de esta aplicación, más nuevo y con la misma firma, se abre el instalador directamente.",
+        "La comprobación al iniciar es una vez por apertura, no una vez al día, y enseña un diálogo con los cambios y dos botones, «Ahora no» y «Actualizar ahora», como el suyo. «Ahora no» no vuelve a avisar de esa versión al abrir; buscar a mano sí la enseña.",
+        "El manifiesto se comprueba antes de creerlo: tiene que ser de esta aplicación y de un Android que la soporte."
+      ]
+    },
+    {
+      "versionCode": 90,
+      "versionName": "9.19",
+      "date": "2026-12-18",
+      "notes": [
+        "Quitada la pantalla de registro de cambios, que ya no tenía forma de abrirse. Los cambios de la versión se ven en el diálogo de Actualizaciones, como en su aplicación.",
+        "El registro completo sigue dentro de la aplicación y en el repositorio, pero ya no ocupa una pantalla."
+      ]
+    },
+    {
+      "versionCode": 89,
+      "versionName": "9.18",
+      "date": "2026-12-18",
+      "notes": [
+        "El diálogo de cambios de la versión queda con un solo botón, Cerrar, como el suyo. Quitado el botón que abría la lista de versiones anteriores.",
+        "El registro completo sigue en el repositorio y en las notas de cada publicación.",
+        "Se mantiene «Instalar un APK del almacenamiento», que es nuestro y él pidió: la salida para cuando la descarga no es una opción."
+      ]
+    },
+    {
+      "versionCode": 88,
+      "versionName": "9.17",
+      "date": "2026-12-18",
+      "notes": [
+        "Menú principal igual al suyo: diez categorías, en su orden y con su nombre, sacadas de su pantalla principal y no de nuestras pantallas.",
+        "Quitada «Probar la voz» de la lista: en su aplicación no es una categoría, es la sección «Prueba tus ajustes» dentro de Voz, y ahí ya estaba.",
+        "Quitado «Cambios» de la lista: en su aplicación el registro de cambios está dentro de Actualizaciones, como una fila que abre un diálogo con lo de la versión instalada.",
+        "Actualizaciones queda en su orden: buscar, ver cambios de la versión actual, versión, código, edición, las tres arquitecturas y el interruptor de comprobar al iniciar.",
+        "Desde ese diálogo se puede abrir la lista completa de versiones anteriores, que aquí sí existe porque el registro viaja dentro de la aplicación."
+      ]
+    },
+    {
+      "versionCode": 87,
+      "versionName": "9.16",
+      "date": "2026-12-18",
+      "notes": [
+        "El diagnóstico muestra ahora el registro del servicio, no solo el del motor.",
+        "Ahí está la línea de cada frase, con la velocidad y el tono que pidió el sistema y los que se mandaron al motor, además del valor antes de nuestro recorte.",
+        "Así, si el sistema pide una velocidad muy baja, se ve en pantalla en vez de quedar escondida detrás del mínimo de la aplicación. Se copia con Copiar diagnóstico."
+      ]
+    },
+    {
+      "versionCode": 86,
+      "versionName": "9.15",
+      "date": "2026-12-18",
+      "notes": [
+        "Texto largo: un trozo cortado a la mitad ya no termina en punto.",
+        "El punto al final de un trozo le daba al motor un final de frase, y como el texto largo se parte en varios trozos, cada corte sonaba a frase terminada: el conjunto se oía como si estuviera exclamando todo el rato.",
+        "Ahora el último trozo termina en punto y los demás, si no traen ya su propia puntuación, terminan en coma, que es la entonación de continuación del motor.",
+        "No cambia nada en una frase corta: se sigue enviando entera, de una sola vez."
+      ]
+    },
+    {
+      "versionCode": 85,
+      "versionName": "9.14",
+      "date": "2026-12-18",
+      "notes": [
+        "Arreglado el compresor de la cadena de efectos: se comía el margen y recortaba.",
+        "Llevaba una ganancia de compensación fija de x1.4 (+2.9 dB) que, sobre una voz que ya viene cerca del máximo, dejaba el pico en +2.07 dBFS. El recorte duro que viene después lo convertía en distorsión: 170 muestras al tope en una sola frase.",
+        "Quitada esa compensación y añadido un techo: si el material se pasa, se baja el conjunto lo justo para dejarlo en -1 dBFS, y la salida usa la misma curva suave que el resto de la cadena.",
+        "Medido con una frase suya: antes +2.07 dBFS con 170 muestras recortadas; ahora -1.00 dBFS y cero muestras al tope, también con el volumen al 200 %."
+      ]
+    },
+    {
+      "versionCode": 84,
+      "versionName": "9.13",
+      "date": "2026-12-18",
+      "notes": [
+        "Cambiado el remuestreo de 44 kHz a 48 kHz. Antes era una interpolación lineal entre muestras; ahora es un filtro polifásico de 384 coeficientes con ventana Kaiser.",
+        "La interpolación lineal se comía 1.3 dB entre 8 y 12 kHz y 2.3 dB entre 12 y 16 kHz, y dejaba imágenes entre 22 y 24 kHz.",
+        "Medido con el nuevo filtro: plano hasta 16 kHz (0.00 dB), -0.14 dB a 18 kHz, y las imágenes por debajo de -79 dB.",
+        "El filtro guarda su estado entre bloques, así que el corte entre bloques no se oye: la salida por bloques es idéntica bit a bit a la de una sola pasada."
+      ]
+    },
+    {
+      "versionCode": 83,
+      "versionName": "9.12",
+      "date": "2026-12-18",
+      "notes": [
+        "Encontrada la causa del silencio al mover un deslizador, y no era la latencia: era el número.",
+        "La orden que se le manda al motor lleva tres campos: velocidad, tono y el texto. Quedaba un tercer número que se leía como volumen, así que un texto que empieza por número, como «65» o «70», perdía su número por el camino y el motor recibía una frase vacía. Peor: con volumen 65 el motor se calla, que es un comportamiento suyo que ya habíamos medido.",
+        "Quitado ese tercer número. Ahora cualquier cosa después de la velocidad y el tono es texto, tal cual.",
+        "Medido: veinte frases seguidas de tres caracteres, del 65 al 160, todas responden con audio, unas 100 ms cada una, dos segundos las veinte. Antes de arreglarlo, la mayoría no devolvía nada o devolvía cero bytes.",
+        "Además, una frase que ya fue reemplazada por otra más nueva se descarta antes de empezar, y una interrumpida a mitad se abandona sin arranque en frío; el historial se escribe en segundo plano."
+      ]
+    },
+    {
+      "versionCode": 82,
+      "versionName": "9.11",
+      "date": "2026-12-18",
+      "notes": [
+        "Arreglado el silencio con frases muy seguidas, como cuando TalkBack anuncia cada paso de un deslizador.",
+        "Antes, una frase que ya había sido reemplazada por otra más nueva se renderizaba igual, y si además el invitado se había detenido, se pagaba un arranque en frío por una frase que nadie iba a oír. En una ráfaga de veinte, la cola crecía hasta que dejaba de sonar nada.",
+        "Ahora una frase superada se descarta antes de empezar, y una que se interrumpe a mitad se abandona sin arranque en frío: solo se oye la última.",
+        "El historial se escribe en segundo plano, así que la frase siguiente no espera al disco."
+      ]
+    },
+    {
+      "versionCode": 81,
+      "versionName": "9.10",
+      "date": "2026-12-18",
+      "notes": [
+        "Pantalla principal: cada categoría lleva su icono, como las de Reloquence, dibujado con las mismas formas simples que el icono de la aplicación."
+      ]
+    },
+    {
+      "versionCode": 80,
+      "versionName": "9.9",
+      "date": "2026-12-18",
+      "notes": [
+        "Historial: cada audio guardado lleva ahora dentro del propio archivo la voz, la velocidad, el tono y el volumen con los que se hizo, en un bloque de comentario que cualquier programa de audio muestra. Así, cuando compartas una frase del historial, el archivo dice qué la produjo sin que nadie tenga que adivinarlo.",
+        "La lista del historial muestra esos mismos datos debajo de cada frase.",
+        "Diccionario: cada biblioteca tiene su idioma, como en Reloquence."
+      ]
+    },
+    {
+      "versionCode": 79,
+      "versionName": "9.8",
+      "date": "2026-12-18",
+      "notes": [
+        "Voz, Efectos de audio, Registro de cambios y Actualizaciones, rehechas con la forma de Reloquence: una fila por ajuste, el nombre a la izquierda y su valor a la derecha, y la fila abre la lista de valores. Antes cada opción se dibujaba como un botón de radio o una lista desplegable, y diez bandas del ecualizador eran diez listas.",
+        "Efectos de audio con las secciones de Reloquence: perfil, ecualizador, color, ambiente, dinámica y modulación, con los trece efectos nuevos dentro.",
+        "Registro de cambios: primero lo de la versión instalada, entero, y debajo la lista de versiones anteriores; cada una abre sus cambios. Con setenta versiones ya no es un muro de texto.",
+        "Actualizaciones: versión, código, edición y arquitecturas como filas de dato, y el interruptor Comprobar al iniciar, que como mucho una vez al día avisa de una versión nueva sin descargar ni instalar nada. Un prelanzamiento nunca avisa."
+      ]
+    },
+    {
+      "versionCode": 78,
+      "versionName": "9.7",
+      "date": "2026-12-18",
+      "notes": [
+        "Arreglado el corte entre trozos. Un trozo que no acababa en puntuación se quedaba sin el silencio final y el siguiente empezaba encima de la última palabra; ahora se le añade el punto antes de mandarlo al motor, que es lo que le da su pausa natural y le deja la última palabra entera.",
+        "Medido: el mismo fragmento sin punto acaba con 0,000 s de silencio; con punto, con 0,497 s y la palabra completa. Cuatro trozos de la misma frase miden exactamente lo mismo que la frase entera de una vez: 3,709 s cada uno y 98,9 Hz, igual que el entero."
+      ]
+    },
+    {
+      "versionCode": 77,
+      "versionName": "9.6",
+      "date": "2026-12-18",
+      "notes": [
+        "Voz: mezcla de dos voces. Una dice un turno y la otra el siguiente, cada 8, 12, 16, 24, 32, 48 o 64 palabras, con la voz compañera que elijas. Se dice claro en la pantalla: cada cambio de voz reinicia el motor y eso se oye como una pausa de un tercio de segundo.",
+        "Voz: botón Restablecer la voz a los valores iniciales, con confirmación. Los perfiles guardados no se tocan."
+      ]
+    },
+    {
+      "versionCode": 76,
+      "versionName": "9.5",
+      "date": "2026-12-18",
+      "notes": [
+        "Los trece efectos de audio que faltaban, todos apagados de fábrica: ecualizador de diez bandas, presencia, corte de graves, excitador, calidez de cinta, anti-siseo con profundidad, puerta de ruido, refuerzo de la compresión, normalizador, velocidad del temblor, coro, bitcrusher con bits, flanger, phaser, vibrato, ringmod, tiempo y nivel del eco, y tamaño de la sala.",
+        "Nada cambia para quien no los encienda: con todo apagado el audio es el mismo de antes.",
+        "Árbol de accesibilidad: cada pantalla tiene ahora «Copiar árbol de esta pantalla», que guarda y copia lo que encuentra el lector de pantalla, en orden, con su papel y su etiqueta. En Registro de errores están «Compartir árbol de las pantallas» y «Borrar árbol» para enviarlos todos de una vez.",
+        "Probados los efectos por separado con un tono: ninguno se pasa, ninguno da valores imposibles, el silencio sigue siendo silencio, y un minuto de audio con trece efectos encendidos tarda 0,8 s."
+      ]
+    },
+    {
+      "versionCode": 75,
+      "versionName": "9.4",
+      "date": "2026-12-18",
+      "notes": [
+        "La búsqueda de la pantalla principal encuentra ahora cualquier ajuste por su nombre, no solo la categoría: abreviaturas, perfiles de voz, perfiles de efectos, orden del diccionario, borrar registro, licencia, contacto y el resto."
+      ]
+    },
+    {
+      "versionCode": 74,
+      "versionName": "9.3",
+      "date": "2026-12-18",
+      "notes": [
+        "Efectos de audio: perfiles con nombre, como en Reloquence. Guarda el preset, el volumen, los graves, los agudos y los cuatro interruptores bajo un nombre, aplícalo de un toque, bórralo o compártelo como archivo de texto.",
+        "Importar perfil: pega el texto de un perfil compartido y queda guardado.",
+        "Botón Apagar todos los efectos, que vuelve todo a Natural de una vez.",
+        "Los perfiles van dentro de la copia de seguridad, porque viven en el mismo archivo de ajustes."
+      ]
+    },
+    {
+      "versionCode": 73,
+      "versionName": "9.2",
+      "date": "2026-12-18",
+      "notes": [
+        "Acerca de, con la forma de Reloquence: versión y código, quién lo hizo, los medios de contacto (WhatsApp, Instagram, grupo de soporte y Telegram), el motor y las voces, y la licencia GPLv3 con su enlace.",
+        "Registro de errores: botón Borrar registro, con confirmación, que borra el registro del motor y el de la aplicación. Antes se podía activar el registro y no había forma de vaciarlo desde la app."
+      ]
+    },
+    {
+      "versionCode": 72,
+      "versionName": "9.1",
+      "date": "2026-12-18",
+      "notes": [
+        "Pantalla de Diccionario rehecha con la forma de Reloquence: barra arriba con Atrás, el diccionario en uso y cuántas palabras, el buscador y Más opciones; la lista en medio, una palabra por fila con su lectura debajo, y al tocar una fila se cambia; barra abajo con biblioteca, vaciar, exportar, importar y añadir palabra.",
+        "Más opciones reúne selección múltiple, orden del diccionario (sin ordenar, alfabético, más larga primero, más corta primero), añadir varias y quitar repetidas.",
+        "Exportar pregunta el formato: .cfd de Eloquence (UTF-16BE con BOM y CRLF, como el ELOQMAIN.CFD original) o .reloqdic tabulado. Después pregunta el nombre y comparte el archivo.",
+        "Tocar una palabra abre su cambio, con Eliminar dentro, en vez de un botón Quitar por fila."
+      ]
+    },
+    {
+      "versionCode": 71,
+      "versionName": "9.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Texto largo arreglado. El texto se parte en trozos de 500 caracteres y se sintetiza trozo a trozo, así que ya no hay un límite práctico de largo.",
+        "Se parte por final de frase, luego por coma, luego por espacio, y nunca dentro de una abreviatura (Dr., Sr., pág., 3:00 p. m.), un número con separador (3,1416, 1.500, 2:30), un acrónimo ni un paréntesis.",
+        "El primer trozo suena mientras se prepara el segundo: medido en el banco, un texto de 2.239 caracteres empieza a sonar en 0,8 s en vez de 3,5 s.",
+        "Si un trozo falla, se anota en el registro y se sigue con el siguiente; no se pierde el resto.",
+        "El audio ya no se acumula en memoria: se escribe a un archivo mientras se entrega, que es lo que hacía fallar el motor con textos largos.",
+        "Probar la voz también parte el texto, así que lo que se oye ahí es lo que dirá TalkBack."
+      ]
+    },
+    {
+      "versionCode": 70,
+      "versionName": "8.4",
+      "date": "2026-12-18",
+      "notes": [
+        "Diccionario: buscar dentro del diccionario, por la palabra o por cómo se lee.",
+        "Diccionario: marcar varias entradas y quitarlas de una vez, con Marcar las que se ven y Desmarcar.",
+        "Diccionario: detecta palabras repetidas con distinta pronunciación, dice cuáles son y deja una de cada una.",
+        "Diccionario: bibliotecas con nombre. Puedes tener varios diccionarios y usar uno a la vez; el que está en uso es el que se aplica al hablar.",
+        "La copia de seguridad lleva ahora todos los diccionarios, no solo el que está en uso, y sigue abriendo copias antiguas."
+      ]
+    },
+    {
+      "versionCode": 69,
+      "versionName": "8.3",
+      "date": "2026-12-18",
+      "notes": [
+        "Voz: la prueba ahora está arriba, con una caja para escribir lo que quieras oír. Antes había que salir de la pantalla para escuchar un cambio.",
+        "Perfiles de voz: guarda la voz, la velocidad, el tono y el volumen con un nombre, y cámbialos de golpe. Se pueden renombrar y eliminar, y van incluidos en la copia de seguridad.",
+        "El realce de cuerpo y el subgraves de Reloquence están en Efectos de audio, que es donde de verdad se aplican aquí: al audio ya generado. La voz en vivo no se toca."
+      ]
+    },
+    {
+      "versionCode": 68,
+      "versionName": "8.2",
+      "date": "2026-12-18",
+      "notes": [
+        "Nueva pantalla Pronunciación, la que faltaba de Reloquence.",
+        "Expandir abreviaturas: Dr. se dice doctor, pág. se dice página, etc. se dice etcétera, en español e inglés.",
+        "Omitir lo que va entre paréntesis: las notas al margen dejan de leerse.",
+        "Quitar códigos de voz: los códigos de Eloquence que un diccionario importado pudiera traer ya no se dicen en voz alta.",
+        "Forzar cómo se leen los números: por dígito, en grupos de 2 a 10, o todo corrido, con una regla distinta para números cortos, medianos y largos. Un teléfono ya se puede leer por dígitos y un año como año.",
+        "La pantalla dice también lo que este motor no permite, en vez de mostrar controles que no hacen nada: aquí no hay pausas que acortar ni detección de idioma."
+      ]
+    },
+    {
+      "versionCode": 67,
+      "versionName": "8.1",
+      "date": "2026-12-18",
+      "notes": [
+        "Tono: arreglado un fallo de verdad. El motor guardaba el último tono absoluto que se le mandó, y al 100 % no se le mandaba nada, así que un solo movimiento del control dejaba todas las frases siguientes más agudas para siempre.",
+        "Ahora se le manda el tono de la voz en cada frase, también al 100 %. Medido: 99,1 Hz al 100 %, 132,5 Hz al 136 %, y al volver al 100 % otra vez 99,1 Hz.",
+        "Eso explica lo de «más agudo de lo que debería» sin que fuera el sistema."
+      ]
+    },
+    {
+      "versionCode": 66,
+      "versionName": "8.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Latencia: una interrupción corta ya no apaga el motor. Antes, cada frase nueva pagaba un arranque en frío de unos 0,36 s; ahora el motor sigue caliente y la siguiente frase empieza enseguida.",
+        "El audio se sigue entregando por bloques mientras el motor escribe, con lecturas cada 15 ms en vez de cada 30.",
+        "El registro anota el tiempo de arranque del motor, el de generación, el del primer bloque y el total, para medir la latencia con números."
+      ]
+    },
+    {
+      "versionCode": 65,
+      "versionName": "7.9",
+      "date": "2026-12-18",
+      "notes": [
+        "El diccionario acepta diccionarios de otros programas: el formato .cfd de Eloquence (UTF-16 o UTF-8, ocho campos por línea) y los archivos de texto con tabulador, igual, dos puntos o flecha.",
+        "También lee nuestras extensiones .alok y .alokdik, y aguanta comentarios y secciones de otros formatos.",
+        "Los espacios raros de Eloquence (el de «a. m.») se normalizan, así que esas entradas sí cambian la palabra."
+      ]
+    },
+    {
+      "versionCode": 64,
+      "versionName": "7.8",
+      "date": "2026-12-18",
+      "notes": [
+        "Permisos: una pantalla que dice si el acceso a los archivos, la instalación de actualizaciones, la batería y las notificaciones están concedidos.",
+        "Cada permiso abre la pantalla del sistema donde se cambia, y el estado se actualiza al volver."
+      ]
+    },
+    {
+      "versionCode": 63,
+      "versionName": "7.7",
+      "date": "2026-12-18",
+      "notes": [
+        "Copia de seguridad: crea un archivo .alokbkp con todos los ajustes y el diccionario, y lo restaura después.",
+        "Restablecer los ajustes vuelve a empezar sin tocar las voces instaladas, y pide confirmación.",
+        "La pantalla dice cuántos ajustes y cuántas entradas de diccionario hay ahora mismo."
+      ]
+    },
+    {
+      "versionCode": 62,
+      "versionName": "7.6",
+      "date": "2026-12-18",
+      "notes": [
+        "El audio de trabajo se borra en cuanto queda guardado en el Historial: la caché ya no acumula archivos de frases viejas.",
+        "«Borrar historial» pide confirmación y borra todas las frases y sus audios de una vez.",
+        "El Historial dice en la pantalla qué guarda, cuántas guarda y cómo borrarlo."
+      ]
+    },
+    {
+      "versionCode": 61,
+      "versionName": "7.5",
+      "date": "2026-12-18",
+      "notes": [
+        "Quitado el botón «Enviar el último audio»: mandaba el archivo de audio del motor, que podía ser de otra frase, incluso de una que no escribió él.",
+        "Para compartir un audio está el Historial, donde cada frase dice qué texto es, con qué voz, a qué hora y cuánto dura.",
+        "El Historial explica en la pantalla qué guarda y cuánto: las últimas 50 frases y hasta 20 MB."
+      ]
+    },
+    {
+      "versionCode": 60,
+      "versionName": "7.4",
+      "date": "2026-12-18",
+      "notes": [
+        "Volumen: nuevo control en Voz, del 0 al 500 por ciento, con 100 como el nivel del propio motor. Es lo que faltaba para que suene más fuerte.",
+        "El volumen se aplica al audio con un limitador suave, así que por encima de 100 sube sin crujir.",
+        "Los títulos de las pantallas son los de Reloquence: Voz, Diccionario, Efectos de audio, Historial, Registro de errores, Actualizaciones, Acerca de."
+      ]
+    },
+    {
+      "versionCode": 59,
+      "versionName": "7.3",
+      "date": "2026-12-18",
+      "notes": [
+        "Diccionario: una palabra o una frase y cómo se tiene que leer. Se aplica al texto antes de que llegue al motor, también cuando habla el lector de pantalla.",
+        "Se pueden añadir de una en una o varias de golpe («palabra = cómo se lee» por línea), importar de un archivo, compartir el diccionario y borrarlo entero.",
+        "Coincide por palabras completas y sin distinguir mayúsculas ni acentos, y lo más largo gana: «EE. UU.» antes que «EE»."
+      ]
+    },
+    {
+      "versionCode": 58,
+      "versionName": "7.2",
+      "date": "2026-12-18",
+      "notes": [
+        "Diagnóstico muestra el pedido tal como llega de la aplicación que habla: la voz, la velocidad y el tono que pide. Sirve para saber si un tono raro viene de aquí o de fuera.",
+        "El control de velocidad de Ajustes de voz llega al 200 por ciento, con 100 como la velocidad original de la voz."
+      ]
+    },
+    {
+      "versionCode": 57,
+      "versionName": "7.1",
+      "date": "2026-12-18",
+      "notes": [
+        "Casilla «Registro de errores» en Diagnóstico: activa o desactiva el registro del motor, que con el registro activado escribe varios megabytes por sesión.",
+        "La pantalla principal sigue el orden de Reloquence y el buscador encuentra ajustes por su nombre, no solo categorías."
+      ]
+    },
+    {
+      "versionCode": 56,
+      "versionName": "7.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Velocidad: el 100 % vuelve a ser la velocidad original de la voz. Hasta ahora el 100 % hablaba un 53 % más rápido de lo que la voz venía configurada, y eso es lo que hacía que sonaran distintas.",
+        "Medido con la frase de prueba: 1,652 s al 100 %, exactamente lo mismo que sin tocar la velocidad. Antes eran 1,083 s.",
+        "El control de velocidad ahora llega al 200 %: por encima de 100 acelera hasta el techo del motor, por debajo se hace más lento.",
+        "El registro del servicio anota la velocidad absoluta que se le manda al motor en cada frase."
+      ]
+    },
+    {
+      "versionCode": 55,
+      "versionName": "6.9",
+      "date": "2026-12-18",
+      "notes": [
+        "Actualizador en línea: consulta la lista de versiones publicada en el repositorio, muestra los cambios y descarga la versión nueva.",
+        "La descarga se comprueba con su SHA-256 y la firma del APK se compara con la de la aplicación instalada antes de instalar nada.",
+        "Registro de cambios dentro de la app, en Cambios.",
+        "Instalar un APK desde el almacenamiento sigue estando, como respaldo.",
+        "Ximena ya no aparece en la lista de voces: a su módulo le faltan los archivos .sde y el motor no puede cargarla. Volverá sola cuando el módulo esté completo.",
+        "Si una voz se omite, queda anotado en el registro: «voz omitida: Ximena (falta Ximena.sde)»."
+      ]
+    },
+    {
+      "versionCode": 54,
+      "versionName": "6.8",
+      "date": "2026-12-18",
+      "notes": [
+        "El motor vuelve a hablar en TalkBack: la síntesis se entrega dentro de la llamada del servicio, como exige Android.",
+        "El audio se entrega por bloques mientras el motor lo escribe, así una frase larga empieza a sonar antes de terminar.",
+        "Ningún bloque pasa de 8 KB, que es el límite del sistema.",
+        "Si el envío por bloques falla, la frase se entrega completa igual: nunca se queda muda."
+      ]
+    },
+    {
+      "versionCode": 53,
+      "versionName": "6.7",
+      "date": "2026-12-18",
+      "notes": [
+        "Intento de quitar la latencia con la síntesis fuera del hilo del servicio. Se retiró: dejaba el motor mudo."
+      ]
+    },
+    {
+      "versionCode": 52,
+      "versionName": "6.6",
+      "date": "2026-12-18",
+      "notes": [
+        "Historial: las últimas 50 frases, con el texto, la voz, la hora y la duración.",
+        "Cada frase se puede volver a oír y compartir.",
+        "Se guarda lo que de verdad sonó, y solo si se terminó de generar."
+      ]
+    },
+    {
+      "versionCode": 51,
+      "versionName": "6.5",
+      "date": "2026-12-18",
+      "notes": [
+        "Una frase nueva corta la anterior en vez de esperar a que termine.",
+        "El motor se reinicia solo cuando la frase anterior se queda a medias."
+      ]
+    },
+    {
+      "versionCode": 50,
+      "versionName": "6.4",
+      "date": "2026-12-18",
+      "notes": [
+        "Actualizaciones: se elige un APK y se comprueba que sea esta aplicación, más nueva y firmada con la misma clave.",
+        "El motor arranca con la voz guardada, no con Jorge, para que la primera frase no pague dos arranques."
+      ]
+    },
+    {
+      "versionCode": 49,
+      "versionName": "6.3",
+      "date": "2026-12-18",
+      "notes": [
+        "Interfaz nueva con tarjetas y buscador, con todas las pantallas legibles por TalkBack."
+      ]
+    },
+    {
+      "versionCode": 48,
+      "versionName": "6.2",
+      "date": "2026-12-18",
+      "notes": [
+        "Efectos: presets y ajustes de volumen, graves, agudos y ambiente sobre el audio generado.",
+        "Natural no toca el audio: suena igual que sin efectos."
+      ]
+    },
+    {
+      "versionCode": 47,
+      "versionName": "6.1",
+      "date": "2026-12-18",
+      "notes": [
+        "Ajustes de voz: lista de las siete voces, velocidad y tono, y Probar esta voz."
+      ]
+    },
+    {
+      "versionCode": 46,
+      "versionName": "6.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Pantallas rehechas con componentes del sistema, sin bibliotecas externas.",
+        "Arreglos del instalador de voces y de global.ttsconf."
+      ]
+    }
+  ]
 }
