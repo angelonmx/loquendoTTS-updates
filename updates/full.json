@@ -1,26 +1,60 @@
 {
   "appId": "com.angelonmx.loquendotts",
   "minSdk": 26,
-  "updatedAt": "2026-12-19T00:37:55Z",
+  "updatedAt": "2026-12-24T15:05:07Z",
   "latest": {
-    "versionCode": 65,
-    "versionName": "7.9",
-    "tag": "v7.9",
-    "prerelease": true,
-    "publishedAt": "2026-12-19T00:37:55Z",
+    "versionCode": 121,
+    "versionName": "9.50",
+    "tag": "v9.50",
+    "prerelease": false,
+    "publishedAt": "2026-12-24T15:05:07Z",
     "notes": [
-      "El diccionario acepta diccionarios de otros programas: el formato .cfd de Eloquence (UTF-16 o UTF-8, ocho campos por línea) y los archivos de texto con tabulador, igual, dos puntos o flecha.",
-      "También lee nuestras extensiones .alok y .alokdik, y aguanta comentarios y secciones de otros formatos.",
-      "Los espacios raros de Eloquence (el de «a. m.») se normalizan, así que esas entradas sí cambian la palabra."
+      "Efectos de audio: se apagaban todos solos, sin avisar, en dos casos. Uno, si alguna vez se tocó la fila «Excitador», que guardaba un número donde el motor esperaba un interruptor y hacía fallar la comprobación entera. Dos, si quedó puesta la opción vieja «Voz cruda», que ya no tenía interruptor en pantalla desde la 9.38 y seguía desactivando volumen, limitador y todos los efectos. Ahora los efectos se aplican a la voz del lector.",
+      "Tono de Jorge, Carlos y Leonor: son las únicas tres voces con banco de frases grabadas. Cuando el texto coincidía con una de esas 448 frases, el motor dejaba de sintetizar y reproducía la grabación, que suena unos 30 Hz más aguda y 1,5 dB más fuerte: el cambio de tono a media locución. Ahora esas tres leen siempre con el banco sintetizado, igual que Esperanza, Diego y Francisca.",
+      "Con efectos encendidos ya no se arranca el motor por cada trozo: se usa el que ya estaba en marcha, así que poner el eco o el ecualizador no cuesta medio segundo por frase."
+    ],
+    "apks": [
+      {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.50/loquendoTTS-v9.50-arm64.apk",
+        "sha256": "ad66913cac13e7b09a3d157ee6c7eecbc32394cb4887dc821560955133d22249",
+        "size": 8570982
+      }
     ],
     "apk": {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v7.9/loquendoTTS-v7.9-arm64.apk",
-      "sha256": "c09c21b586084ce1776c3226e7605de69c15a495b7851d3a3ee9ba77422b1eea",
-      "size": 8381513
+      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.50/loquendoTTS-v9.50-arm64.apk",
+      "sha256": "ad66913cac13e7b09a3d157ee6c7eecbc32394cb4887dc821560955133d22249",
+      "size": 8570982
     }
   },
   "releases": [
+    {
+      "versionCode": 121,
+      "versionName": "9.50",
+      "tag": "v9.50",
+      "prerelease": false,
+      "publishedAt": "2026-12-24T15:05:07Z",
+      "notes": [
+        "Efectos de audio: se apagaban todos solos, sin avisar, en dos casos. Uno, si alguna vez se tocó la fila «Excitador», que guardaba un número donde el motor esperaba un interruptor y hacía fallar la comprobación entera. Dos, si quedó puesta la opción vieja «Voz cruda», que ya no tenía interruptor en pantalla desde la 9.38 y seguía desactivando volumen, limitador y todos los efectos. Ahora los efectos se aplican a la voz del lector.",
+        "Tono de Jorge, Carlos y Leonor: son las únicas tres voces con banco de frases grabadas. Cuando el texto coincidía con una de esas 448 frases, el motor dejaba de sintetizar y reproducía la grabación, que suena unos 30 Hz más aguda y 1,5 dB más fuerte: el cambio de tono a media locución. Ahora esas tres leen siempre con el banco sintetizado, igual que Esperanza, Diego y Francisca.",
+        "Con efectos encendidos ya no se arranca el motor por cada trozo: se usa el que ya estaba en marcha, así que poner el eco o el ecualizador no cuesta medio segundo por frase."
+      ],
+      "apks": [
+        {
+          "abi": "arm64-v8a",
+          "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.50/loquendoTTS-v9.50-arm64.apk",
+          "sha256": "ad66913cac13e7b09a3d157ee6c7eecbc32394cb4887dc821560955133d22249",
+          "size": 8570982
+        }
+      ],
+      "apk": {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.50/loquendoTTS-v9.50-arm64.apk",
+        "sha256": "ad66913cac13e7b09a3d157ee6c7eecbc32394cb4887dc821560955133d22249",
+        "size": 8570982
+      }
+    },
     {
       "versionCode": 65,
       "versionName": "7.9",
