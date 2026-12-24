@@ -1,34 +1,56 @@
 {
   "appId": "com.angelonmx.loquendotts",
   "minSdk": 26,
-  "updatedAt": "2026-12-24T15:05:07Z",
+  "updatedAt": "2026-12-24T16:13:58Z",
   "latest": {
-    "versionCode": 121,
-    "versionName": "9.50",
-    "tag": "v9.50",
+    "versionCode": 122,
+    "versionName": "9.51",
+    "tag": "v9.51",
     "prerelease": false,
-    "publishedAt": "2026-12-24T15:05:07Z",
+    "publishedAt": "2026-12-24T16:13:58Z",
     "notes": [
-      "Efectos de audio: se apagaban todos solos, sin avisar, en dos casos. Uno, si alguna vez se tocó la fila «Excitador», que guardaba un número donde el motor esperaba un interruptor y hacía fallar la comprobación entera. Dos, si quedó puesta la opción vieja «Voz cruda», que ya no tenía interruptor en pantalla desde la 9.38 y seguía desactivando volumen, limitador y todos los efectos. Ahora los efectos se aplican a la voz del lector.",
-      "Tono de Jorge, Carlos y Leonor: son las únicas tres voces con banco de frases grabadas. Cuando el texto coincidía con una de esas 448 frases, el motor dejaba de sintetizar y reproducía la grabación, que suena unos 30 Hz más aguda y 1,5 dB más fuerte: el cambio de tono a media locución. Ahora esas tres leen siempre con el banco sintetizado, igual que Esperanza, Diego y Francisca.",
-      "Con efectos encendidos ya no se arranca el motor por cada trozo: se usa el que ya estaba en marcha, así que poner el eco o el ecualizador no cuesta medio segundo por frase."
+      "Bancos de voz: la app reescribía el archivo de configuración del teléfono (global.ttsconf) y le quitaba la declaración del banco gilded, así que el motor dejaba de usar las grabaciones de Jorge, Carlos y Leonor y sintetizaba esas frases. Medido: «por favor!» pasaba de 85.218 bytes, que es la grabación, a 84.720, que es síntesis. Ahora el archivo se deja tal cual y esas frases vuelven a sonar como en el motor original, con sus respiraciones y sus sonidos grabados."
     ],
     "apks": [
       {
         "abi": "arm64-v8a",
-        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.50/loquendoTTS-v9.50-arm64.apk",
-        "sha256": "ad66913cac13e7b09a3d157ee6c7eecbc32394cb4887dc821560955133d22249",
-        "size": 8570982
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.51/loquendoTTS-v9.51-arm64.apk",
+        "sha256": "f91a8c42441698c0770498556bcffa28ad6796cf2719c1dc64d3f0f291827e4c",
+        "size": 8575078
       }
     ],
     "apk": {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.50/loquendoTTS-v9.50-arm64.apk",
-      "sha256": "ad66913cac13e7b09a3d157ee6c7eecbc32394cb4887dc821560955133d22249",
-      "size": 8570982
+      "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.51/loquendoTTS-v9.51-arm64.apk",
+      "sha256": "f91a8c42441698c0770498556bcffa28ad6796cf2719c1dc64d3f0f291827e4c",
+      "size": 8575078
     }
   },
   "releases": [
+    {
+      "versionCode": 122,
+      "versionName": "9.51",
+      "tag": "v9.51",
+      "prerelease": false,
+      "publishedAt": "2026-12-24T16:13:58Z",
+      "notes": [
+        "Bancos de voz: la app reescribía el archivo de configuración del teléfono (global.ttsconf) y le quitaba la declaración del banco gilded, así que el motor dejaba de usar las grabaciones de Jorge, Carlos y Leonor y sintetizaba esas frases. Medido: «por favor!» pasaba de 85.218 bytes, que es la grabación, a 84.720, que es síntesis. Ahora el archivo se deja tal cual y esas frases vuelven a sonar como en el motor original, con sus respiraciones y sus sonidos grabados."
+      ],
+      "apks": [
+        {
+          "abi": "arm64-v8a",
+          "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.51/loquendoTTS-v9.51-arm64.apk",
+          "sha256": "f91a8c42441698c0770498556bcffa28ad6796cf2719c1dc64d3f0f291827e4c",
+          "size": 8575078
+        }
+      ],
+      "apk": {
+        "abi": "arm64-v8a",
+        "url": "https://github.com/angelonmx/loquendoTTS-updates/releases/download/v9.51/loquendoTTS-v9.51-arm64.apk",
+        "sha256": "f91a8c42441698c0770498556bcffa28ad6796cf2719c1dc64d3f0f291827e4c",
+        "size": 8575078
+      }
+    },
     {
       "versionCode": 121,
       "versionName": "9.50",
