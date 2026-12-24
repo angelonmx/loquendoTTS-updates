@@ -1,6 +1,14 @@
 {
  "entries": [
   {
+   "versionCode": 122,
+   "versionName": "9.51",
+   "date": "2026-12-24",
+   "notes": [
+    "Bancos de voz: la app reescribía el archivo de configuración del teléfono (global.ttsconf) y le quitaba la declaración del banco gilded, así que el motor dejaba de usar las grabaciones de Jorge, Carlos y Leonor y sintetizaba esas frases. Medido: «por favor!» pasaba de 85.218 bytes, que es la grabación, a 84.720, que es síntesis. Ahora el archivo se deja tal cual y esas frases vuelven a sonar como en el motor original, con sus respiraciones y sus sonidos grabados."
+   ]
+  },
+  {
    "versionCode": 121,
    "versionName": "9.50",
    "date": "2026-12-24",
